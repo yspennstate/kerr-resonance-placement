@@ -1,0 +1,608 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\hypersetup{
+  pdftitle={Near-Horizon Resonance Placement, Flux Exclusion, and Coincident Cutoff Laws for Schwarzschild and Kerr Black Holes},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Mathematical Physics, General Relativity, Black Hole Spectroscopy},
+  pdfkeywords={quasinormal modes, Schwarzschild, Kerr, Teukolsky equation, near-horizon perturbation, resonance placement, flux exclusion, GW250114}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\ReP}{\operatorname{Re}}
+\newcommand{\ImP}{\operatorname{Im}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cBex}{\mathcal{B}_{\mathrm{ex}}}
+
+\numberwithin{equation}{section}
+
+\title{Near-Horizon Resonance Placement, Flux Exclusion, and Coincident Cutof{}f Laws for Schwarzschild and Kerr Black Holes}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+We determine the exact minimum real-potential cost of placing prescribed quasinormal resonances using a compact near-horizon layer for both Schwarzschild and Kerr black holes. For a real additive Regge--Wheeler potential supported at tortoise depth $L$, a finite real Gram matrix yields the sharp joint multi-target and higher-multiplicity cost $L^{m-1/2}e^{-2bL}$, an outgoing resolvent gain, and an echo-spacing pair-to-single reduction of order $L^{-1}$ at frequency separation $\pi/L$. For a real local zeroth-order coupling in the spin $-2$ Kerr Teukolsky equation ($0\le a\le 3/4$), radial current conservation establishes an exact flux-exclusion cutoff $D_c$ for damping $0<b<2\kappa$ and sharp rotating pole-confinement discs. Approaching $D_c$, we prove three distinct blow-up laws: squared-logarithmic concentration at a sign change, a uniform projective transition over $[4/3,12+8\sqrt{3}]$ across current crossings, and unique positive coincident-cutoff optimizers enclosed in exact rational arithmetic by $\mathcal{F}(0)\in(3.5481621585898698,3.5481621585898702)$ and $C_{\mathrm{n}}\in(1.83734591536522527,1.83734591536522530)$. We confront all laws with GW250114 ringdown spectroscopy.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 83C57; Secondary 34L25, 35P25, 49J15, 83C35.\\
+\textbf{Keywords:} black hole quasinormal modes, Regge--Wheeler equation, Kerr Teukolsky equation, resonance placement, spectral instability, flux exclusion, rational Bernstein certificate, GW250114.
+
+\section{Introduction, models, and main theorems}\label{sec:intro}
+
+\subsection{Background and scope}\label{sec:scope}
+The spectral instability of black hole quasinormal modes (QNMs) under small localized potential perturbations---demonstrated by hyperboloidal pseudospectra~\cite{JPM21,ZGC26}, distant-bump destabilization~\cite{CDMB22,YMY24}, near-horizon metric deformations~\cite{MMY26}, shell models~\cite{LWL25}, exceptional-point studies~\cite{OD26}, structured matrix pseudospectra~\cite{WZJ26}, and parametrized beyond-Teukolsky frameworks~\cite{CCF24,DVK26a,DVK26b}---raises a sharp inverse question: \emph{given a compact real perturbation supported in a near-horizon tortoise window $[-L,-L+w]$, which prescribed complex resonance sets are reachable, and what is the exact minimum norm required to place them?} Existing linear-response, matrix-ellipse, or bounded-index control theorems~\cite{KKV18,WZJ26,Stu26,AD26} do not determine the continuum real-potential cost for simultaneous multi-target or higher-multiplicity placement, nor the nonlinear flux barrier and singular cutoff laws induced by Kerr rotation.
+
+We resolve this inverse problem across two concrete radial models, working in geometric units $G=c=M=1$ with time factor $e^{-i\omega t}$:
+\begin{enumerate}
+\item \emph{Nonrotating Schwarzschild axial Regge--Wheeler model (\cref{sec:schw}).} For integer angular index $\ell\ge 2$, $\lambda_\ell:=\ell(\ell+1)$, tortoise coordinate $x=r+2\log(r/2-1)$, and redshift factor $z_{\mathrm{r}}:=1-2/r$, we perturb the axial operator
+\begin{equation}\label{eq:rw_op}
+P_\ell(\omega):=-\partial_x^2+V_\ell-\omega^2,\qquad V_\ell(r):=z_{\mathrm{r}}\!\left(\frac{\lambda_\ell}{r^2}-\frac{6}{r^3}\right),
+\end{equation}
+by a single real compact layer $V_\ell(x)\mapsto V_\ell(x)+q(x+L)$ with $q\in L^2_{\R}[0,w]$ extended by zero ($0<w<L$, outer edge $-D:=-L+w$), shared simultaneously across finitely many channels $\ell_j$.
+\item \emph{Rotating Kerr spin $-2$ Bardeen--Press--Teukolsky model (\cref{sec:kerr,sec:signchange,sec:crossing,sec:coinc,sec:certs}).} For dimensionless spin $0\le a\le 3/4$, $s=-2$, $m=\ell=2$, horizon radii $r_\pm:=1\pm\sqrt{1-a^2}$, $d_{\mathrm{h}}:=r_+-r_-$, $H_{\mathrm{K}}:=r^2+a^2$, $\Delta:=H_{\mathrm{K}}-2r$, horizon frequency $\Omega:=a/(2r_+)$, surface gravity $\kappa:=d_{\mathrm{h}}/(4r_+)$, and tortoise coordinate \leavevmode\phantomsection\label{nt:xKerr}$x:=r+\frac{2r_+}{d_{\mathrm{h}}}\log\frac{r-r_+}{2}-\frac{2r_-}{d_{\mathrm{h}}}\log\frac{r-r_-}{2}$ ($x_r=H_{\mathrm{K}}/\Delta$), we study a real stationary axisymmetric zeroth-order coupling $v\in L^2_{\R}[0,w]$ in the conventions of~\cite{CCF24,DVK26a}:
+\begin{equation}\label{eq:teuk_op}
+\Delta R_{rr}+(s+1)\Delta_r R_r+\left[\frac{K_{\mathrm{K}}^2-is K_{\mathrm{K}}\Delta_r}{\Delta}+4isr\omega-\Lambda-v(x+L)\right]R=0,
+\end{equation}
+where $K_{\mathrm{K}}:=H_{\mathrm{K}}\omega-am$ and $\Lambda:=E+(a\omega)^2-2am\omega$ with angular separation eigenvalue $E=E(a\omega)$. Under the canonical transformation $U:=\sqrt{H_{\mathrm{K}}}\,\Delta^{s/2}R$, \leavevmode\phantomsection\label{nt:W0qK}$W_0:=\Delta/H_{\mathrm{K}}^2$, and $q:=W_0 v$ on $[-L,-D]$,~\eqref{eq:teuk_op} becomes
+\begin{align}\label{eq:kerr_canon}
+U_{xx}+(Q-q)U&=0,\qquad G_{\mathrm{K}}:=\frac{s(r-1)}{H_{\mathrm{K}}}+\frac{r\Delta}{H_{\mathrm{K}}^2},\\
+Q&:=\frac{K_{\mathrm{K}}^2-is K_{\mathrm{K}}\Delta_r+\Delta(4isr\omega-\Lambda)}{H_{\mathrm{K}}^2}-G_{\mathrm{K}}^2-(G_{\mathrm{K}})_x.\nonumber
+\end{align}
+We work on the connected frequency domain
+\begin{equation}\label{eq:kerr_dom}
+\ReP\omega>m\Omega,\qquad 4|a\omega|+|a\omega|^2<3,
+\end{equation}
+and set $k:=\omega-m\Omega-is\kappa=u_{\mathrm{K}}+i\eta$, $b:=-\ImP\omega$, $\eta:=2\kappa-b$, so $Q=k^2+O(e^{2\kappa x})$ as $x\to-\infty$~\cite{DVK26b}.
+\end{enumerate}
+
+Both models specify phenomenological additive perturbations in a fixed radial gauge while leaving the horizon boundary condition unchanged. No Einstein field equations for a deformed metric, relation to a spin $+2$ deformation, or material realization are assumed. The analytic theorems use no numerical pole or measured datum as a premise; the two high-precision enclosures in \cref{prop:certs} are computer-assisted exact rational Bernstein proofs verified in \texttt{flint.fmpq\_poly} using the finite integer tables \texttt{data/\allowbreak mass\_\allowbreak seed.csv} and \texttt{data/\allowbreak robin\_\allowbreak seed.csv}.
+
+\subsection{Main theorems}\label{sec:main_thms}
+Write $W(u,v):=u v_x - u_x v$ for the tortoise Wronskian. In Schwarzschild, let \leavevmode\phantomsection\label{nt:fghAB}$f,h$ be the horizon solutions normalized by $e^{-i\omega x},e^{i\omega x}$ as $x\to-\infty$ ($W(f,h)=2i\omega$) and let $g=Af+Bh$ be the outgoing solution normalized by $e^{i\omega x}$ at $+\infty$. A resonance is a zero of $W(f,g)$ with its algebraic multiplicity. Let \leavevmode\phantomsection\label{nt:BLq}$\cB_L(q)$ be the operator norm of the wave-generator perturbation $(u,v)\mapsto(0,-qu)$ on the direct sum of energy spaces $\|(u,v)\|_{\cE_\ell}^2:=\int_{\R}(|u_x|^2+V_\ell|u|^2+|v|^2)\,dx$ (\cref{sec:schw}).
+
+\begin{theorem}[Schwarzschild finite-depth exclusion, realization, and joint interpolation]\label{thm:schw_joint}
+Fix finitely many targets $(\ell_j,\omega_j,m_j)$ with pairwise distinct $\omega_j=a_j-i b_j$ ($a_j,b_j>0$), required zero orders $m_j\ge 1$, and fixed layer width $w>0$. Let $G_\infty$ be the real Gram matrix on $[0,w]$ of the real and imaginary parts of $\frac{(-2is)^k}{k!}e^{-2i\omega_j s}$ ($0\le k<m_j$), and let $T$ stack the real and imaginary Taylor coefficients through degree $m_j-1$ of $t_j(\omega):=2i\omega(B_j/A_j)e^{-2i\omega L}$ at $\omega_j$. Then $G_\infty>0$. Whenever $A_j(\omega_j)\neq 0$ for all $j$, putting $Q_L:=\sqrt{T^t G_\infty^{-1}T}$ and $\epsilon_L:=e^{-L/2}+\max_j(1+L)^{m_j-1}e^{-2b_j L}$, exact feasible real profiles exist for all sufficiently large $L$ and obey
+\begin{equation}\label{eq:schw_sharp}
+\inf\|q\|_2 = Q_L\bigl[1+O(\epsilon_L)\bigr],\qquad
+\inf\cB_L(q) = \sqrt{L}\,Q_L\bigl[1+O(L^{-1}+\epsilon_L)\bigr].
+\end{equation}
+With $p_j$ the unperturbed zero order of $B_j$ at $\omega_j$, $Q_L\asymp\max_{j:p_j<m_j}L^{m_j-1-p_j}e^{-2b_j L}$ (identically zero if the index set is empty). If instead $A_j(\omega_j)=0$ for any $j$, no sequence of feasible real profiles has $\|q\|_2\to 0$ as $L\to\infty$.
+\end{theorem}
+
+\begin{theorem}[Close-pair echo-spacing cost transition]\label{thm:echo_pair}
+Fix one Schwarzschild channel $\ell\ge 2$, width $w>0$, and $\omega=a-ib$ with $a,b>0$, $A(\omega)B(\omega)\neq 0$. Prescribe both $\omega$ and $\omega+\xi/L$ with $\xi$ in any fixed bounded real interval (a double zero at $\xi=0$). Setting $c(\nu):=2i\nu B(\nu)/A(\nu)$ and $G_*$ to the single-target multiplicity-two Gram matrix of \cref{thm:schw_joint}, uniformly in $\xi$,
+\begin{equation}\label{eq:echo_law}
+\inf\cB_L = \sqrt{L}\,(T_\xi^t G_*^{-1}T_\xi)^{1/2}\bigl(1+O(L^{-1})\bigr)
+\asymp \sqrt{L}\,e^{-2bL}\!\left(1+L\left|\frac{\sin\xi}{\xi}\right|\right),
+\end{equation}
+where $T_\xi$ stacks real and imaginary parts of $e^{-2i\omega L}(c(\omega),\frac{L}{\xi}[e^{-2i\xi}c(\omega+\xi/L)-c(\omega)])$. Thus target pairs at echo spacing $\Delta\omega=\pi/L$ have the single-target cost order, while coalescence costs an extra factor of order $L$, with crossover width $O(L^{-2})$ around every nonzero multiple of $\pi/L$.
+\end{theorem}
+
+Turning to Kerr~\eqref{eq:teuk_op}--\eqref{eq:kerr_dom}, define the \leavevmode\phantomsection\label{nt:Jcur}radial current $\cJ(Y):=\ImP(\overline{Y}Y_x)$, obeying $\partial_x\cJ(Y)=-(\ImP Q)|Y|^2$ for every real layer $q$, and let $f,h,g=Af+Bh$ be the canonical Kerr waves ($W(f,h)=2ik$).
+
+\begin{theorem}[Kerr exact flux reachability and sharp pole confinement]\label{thm:kerr_flux}
+Assume~\eqref{eq:kerr_dom}, $\cJ(f)(x_0)<0$, and $\ImP Q>0$ on $[x_0,x_1]=[-L,-D]$. A single target frequency is a pole for some real layer $q\in L^2_{\R}[0,w]$ (of arbitrary strength) if and only if $\cJ(g)(x_1)<0$; when this fails, the outgoing layer-to-layer $L^2$ resolvent of $-\partial_x^2-Q+q$ has norm at most $1/\min_{[x_0,x_1]}\ImP Q$ for every real $q$. If instead $\ImP Q<0$ throughout, every such target is reachable.
+
+Consequently, when $0<b<2\kappa$, every fixed off-spectrum target becomes unreachable at all strengths for large $L$. Around any unperturbed zero $\omega_0$ of $B$ of order $p$ in this regime, every real profile has exactly $p$ poles inside a small fixed disc for all large $L$, and in the rescaled coordinate $z_{\mathrm{p}}:=e^{-2ik_0 D}c_p(\omega-\omega_0)^p$ ($c_p:=[(\omega-\omega_0)^p](B/A)$) the limiting reachable set is the disc centered at $i\eta_0/u_{\mathrm{K},0}$ of radius $\sqrt{1+(\eta_0/u_{\mathrm{K},0})^2}$, yielding the sharp supremum displacement
+\begin{equation}\label{eq:kerr_disp}
+e^{-2\eta_0 D/p}\left(\frac{\eta_0/u_{\mathrm{K},0}+\sqrt{1+(\eta_0/u_{\mathrm{K},0})^2}}{|c_p|}\right)^{1/p}\bigl[1+o(1)\bigr].
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Kerr faster-damping canonical and local cost laws]\label{thm:kerr_fast}
+For distinct targets in~\eqref{eq:kerr_dom} with $b_j>2\kappa$, orders $m_j\ge 1$, and $A_j\neq 0$,~\eqref{eq:schw_sharp}'s first law holds with $k_j$ replacing $\omega_j$, $e^{-2\kappa L}$ replacing $e^{-L/2}$, and $b_j-2\kappa$ replacing $b_j$. For the local coupling $v=q/W_0$, weighting the limiting rows by $W_\infty(\sigma):=\frac{2d_{\mathrm{h}}}{(2r_+)^2}e^{2\kappa(\sigma-r_+)}(d_{\mathrm{h}}/2)^{r_-/r_+}$ yields the Gram matrix $G_v>0$ and $\inf\|v\|_2=e^{2\kappa L}\sqrt{T^t G_v^{-1}T}[1+O(\epsilon_L)]$, giving single-target rate $L^{m_1-1}e^{-2(b-3\kappa)L}$. At $b=2\kappa$, $B\neq 0$, $\inf\|q\|_2$ remains uniformly bounded below as $L\to\infty$.
+\end{theorem}
+
+For $0<b<2\kappa$ and $B\neq 0$, $N_{\mathrm{K}}:=H_{\mathrm{K}}^2\ImP Q$ has a unique exterior root $x_*=-D_*$ (\cref{cor:single_cutoff}), giving the exact reachability cutoff
+\begin{equation}\label{eq:Dc_def}
+D_c := \begin{cases} D_*, & \cJ(g)(-D_*)\ge 0, \\ \text{the unique } D>D_* \text{ with } \cJ(g)(-D)=0, & \cJ(g)(-D_*)<0. \end{cases}
+\end{equation}
+Write \leavevmode\phantomsection\label{nt:CqCv}$C_q(D):=\inf\|q\|_2$ and $C_v(D):=\inf\|v\|_2$ for the minimum canonical and local costs, and set $S:=-\partial_x\ImP Q(x_*)>0$, $W_*:=W_0(r(x_*))$, $j_*:=\ImP(g_x/g)(x_*)$. Three distinct singular regimes govern $D\uparrow D_c$ (sign-change concentration, current-crossing projective transition, and nonnodal/nodal coincidence):
+
+\begin{theorem}[Sign-change cutoff blow-up and $L^2$ concentration]\label{thm:sign_change}
+Suppose $D_c=D_*>0$ with $j_*>0$ and fixed $w>0$. Set $\delta:=D_*-D\downarrow 0$, $l_{\mathrm{d}}:=\log(1/\delta)$, $\lambda_{\mathrm{d}}:=l_{\mathrm{d}}+\log l_{\mathrm{d}}$, $\rho_{\mathrm{d}}:=\lambda_{\mathrm{d}}/\delta$, and $C\in\{C_q, W_* C_v\}$. Then for small $\delta$ the minimum is attained and
+\begin{equation}\label{eq:sign_blowup}
+\sqrt{\delta^{3/2}C} = l_{\mathrm{d}} + \log l_{\mathrm{d}} + \frac{1}{2}\log\frac{j_*}{S\,\cA^2\cBex} + o(1),
+\end{equation}
+where \leavevmode\phantomsection\label{nt:ABex}$\cA\in[1/2,1/\sqrt{2}]$ and $\cBex\in[1/12,8/9]$ are universal entrance and exit variational constants of $y''=v_{\mathrm{r}}y$ (\cref{sec:signchange}). Moreover, every family of feasible profiles with cost ratio tending to $1$ obeys $q(\delta s)/\rho_{\mathrm{d}}^2\to\1_{[0,1]}(s)$ strongly in $L^2(0,\infty)$ in $s=(x_1-x)/\delta$.
+\end{theorem}
+
+\begin{theorem}[Uniform signed projective transition across a current crossing]\label{thm:proj_trans}
+Let $D_c>D_*$, $D_c>0$, $x_c:=-D_c$, $x_1:=x_c+\delta$, and let $(a,\omega,D_c)$ range in any compact subset of~\eqref{eq:kerr_dom} with $0<b<2\kappa$ and $D_c,V_c:=\ImP Q(x_c)$ bounded below positively. Normalize exterior data on the unit circle by $g(x_c)=a_0-d_0$, $\delta g_x(x_c)=d_0$ ($a_0,d_0\in\R$, $a_0^2+d_0^2=1$), and define the projective ratio $r_{\mathrm{p}}:=g(x_c)/(\delta g_x(x_c))\in\RP^1$ (taking $(a_0,d_0)\propto(1+r_{\mathrm{p}},1)$ or $(1,0)$ at $\infty$). Setting $M_{\mathrm{p}}:=a_0^2-a_0 d_0+d_0^2/3$, $I_{\mathrm{p}}:=a_0^2/2-2a_0 d_0/3+d_0^2/4$, $n_{\mathrm{p}}:=a_0^3/M_{\mathrm{p}}-d_0$, $L_{\mathrm{p}}(s):=a_0+n_{\mathrm{p}}s$, $D_{\mathrm{p}}(s):=1+M_{\mathrm{p}}^{-1}\int_0^s L_{\mathrm{p}}^2$, $F_{\mathrm{p}}:=L_{\mathrm{p}}/D_{\mathrm{p}}$, $H_{\mathrm{p}}:=-2(\log D_{\mathrm{p}})''$, $P_f:=2n_{\mathrm{p}}/M_{\mathrm{p}}$, $K_{\mathrm{p}}:=\int_0^\infty s(P_f F_{\mathrm{p}})^2\,ds$, $\nu_{\mathrm{p}}:=\int_0^\infty s H_{\mathrm{p}}^2\,ds$, and
+\begin{equation}\label{eq:E_proj}
+E_{\mathrm{p}}(r_{\mathrm{p}}) := \frac{4 d_0^2}{M_{\mathrm{p}}} - \frac{4 a_0^3 d_0}{M_{\mathrm{p}}^2} + \frac{4 a_0^6}{3 M_{\mathrm{p}}^3},
+\end{equation}
+then for $C\in\{C_q,W_0(r(x_c))C_v\}$, uniformly in the stated families,
+\begin{equation}\label{eq:proj_law}
+\delta^3 C^2 = E_{\mathrm{p}} + \delta\bigl\{\alpha_c(K_{\mathrm{p}}-P_f^2 I_{\mathrm{p}})+2b_w(E_{\mathrm{p}}-\nu_{\mathrm{p}})\bigr\} + o(\delta),
+\end{equation}
+where $\alpha_c:=-\partial_x\log(\ImP Q)(x_c)$ and $b_w:=0$ for $C_q$ (resp.\ $-\partial_x\log W_0(x_c)$ for $W_0 C_v$). Every near-minimizing sequence converges to $(F_{\mathrm{p}},H_{\mathrm{p}})$. The squared cost $E_{\mathrm{p}}(r_{\mathrm{p}})$ spans $[4/3,\,12+8\sqrt{3}]$ with symmetry $E_{\mathrm{p}}(-1-r_{\mathrm{p}})=E_{\mathrm{p}}(r_{\mathrm{p}})$, nonnodal limit $E_{\mathrm{p}}(\infty)=4/3$ ($\delta^{3/2}C\to 2/\sqrt{3}$), nodal value $E_{\mathrm{p}}(0)=E_{\mathrm{p}}(-1)=E_{\mathrm{p}}(-1/2)=12$ ($\delta^{3/2}C\to 2\sqrt{3}$), twin maxima $12+8\sqrt{3}$ at $r_{\mathrm{p}}=-1/2\pm\sqrt{(2\sqrt{3}-3)/12}$, and an interior simple node of $F_{\mathrm{p}}$ if and only if $r_{\mathrm{p}}\in(-1,-2^{1/3}/(1+2^{1/3}))$ (approximately $(-1,-0.55751)$).
+\end{theorem}
+
+When current vanishes simultaneously at the sign change ($x_c=x_*$), the limiting cost is governed by the \leavevmode\phantomsection\label{nt:Cab}signed first-moment half-line problem
+\begin{equation}\label{eq:coinc_var}
+\begin{aligned}
+\cC(a_1,d_1;\theta,B_{\mathrm{m}})^2 := \inf\Biggl\{\int_0^\infty v_{\mathrm{r}}^2\,ds : {} & y''=v_{\mathrm{r}}y,\ (y,y')(0)=(a_1,-d_1),\\
+& y\in L^2,\ \int_0^\infty(\theta-s)y^2\,ds\ge B_{\mathrm{m}}\Biggr\},
+\end{aligned}
+\end{equation}
+with $\cF(\xi):=\cC(1,0;1,\frac{1}{2}+\xi)$ for nonnodal coincidence ($g(x_*)\neq 0$, $j_*/S=\xi\delta^2$) and $C_{\mathrm{n}}:=\cC(1,1;1,1/4)$ for nodal coincidence ($g(x_*)=0$, $g_x(x_*)\neq 0$).
+
+\begin{theorem}[Coincident cutoff: global multiplier, positivity, and uniqueness]\label{thm:coinc_uniq}
+In any compact Kerr regime of~\eqref{eq:kerr_dom} with $0<b<2\kappa$ and $x_1=x_*+\delta$ ($\delta\downarrow 0$), if normalized exterior data converge to $(a_1,-d_1)$ and $+\cJ(g)(x_1)/(S\delta^2)\to B_{\mathrm{m}}$, then $\delta^{3/2}C\to\cC(a_1,d_1;1,B_{\mathrm{m}})$ continuously and strictly increasingly in $B_{\mathrm{m}}$. Every minimizer of~\eqref{eq:coinc_var} satisfies the global multiplier system $y''=v_{\mathrm{r}}y$, $v_{\mathrm{r}}=yp_{\mathrm{m}}$, $p_{\mathrm{m}}''=v_{\mathrm{r}}p_{\mathrm{m}}+\lambda_{\mathrm{m}}(\theta-s)y$ with Wronskian $yp_{\mathrm{m}}'-y'p_{\mathrm{m}}=-\lambda_{\mathrm{m}}\int_s^\infty(\theta-t)y^2\,dt$ ($\lambda_{\mathrm{m}}>0$) and first integral $y'p_{\mathrm{m}}'-\frac{1}{2}v_{\mathrm{r}}^2-\frac{1}{2}\lambda_{\mathrm{m}}(\theta-s)y^2=-\frac{1}{2}\lambda_{\mathrm{m}}\int_s^\infty y^2\,dt$.
+\begin{enumerate}
+\item For Neumann data $(a_1,d_1)=(1,0)$ at every admissible $(\theta,B_{\mathrm{m}})$, every minimizer is strictly positive ($y>0$). At coincidence $(1,0;1,1/2)$ the minimizer is unique, $v_{\mathrm{r}}(0)=\sqrt{3E_{\mathrm{c}}}$, $v_{\mathrm{r}}'(0)=-\lambda_{\mathrm{m}}/2$, $\lambda_{\mathrm{m}}(M_{\mathrm{c}}-1)=3E_{\mathrm{c}}$, $1<M_{\mathrm{c}}<3$, $v_{\mathrm{r}}$ has exactly two simple sign changes ($+,-,+$), and $y$ has one strict interior maximum.
+\item At nodal coincidence $(1,1;1,1/4)$, the minimizer is unique, $y$ is strictly positive, strictly decreasing, and strictly convex, and $v_{\mathrm{r}}>0$ everywhere on $[0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Exact rational Bernstein certificates for $\cF(0)$ and $C_{\mathrm{n}}$]\label{prop:certs}
+Using exact rational arithmetic in \texttt{flint.fmpq\_poly} on the degree-$88$ integer tables \texttt{data/\allowbreak mass\_\allowbreak seed.csv} (SHA-256 \texttt{66c8729a...}) and \texttt{data/\allowbreak robin\_\allowbreak seed.csv} (SHA-256 \texttt{029d4e09...}):
+\begin{align}
+3.54816215858986983 &< \cF(0) < 3.54816215858987019, & 1.52787564 < M_{\mathrm{c}} < 1.52787581,\label{eq:F0_cert}\\
+1.837345915365225272 &< C_{\mathrm{n}} < 1.837345915365225295, & 0.5788864694 < M_{\mathrm{n}} < 0.5788864737.\label{eq:Cn_cert}
+\end{align}
+In particular, coincidence reverses the nodal-to-nonnodal cost ratio from $3$ at an ordinary current crossing to $C_{\mathrm{n}}/\cF(0)\simeq 0.51783$.
+\end{proposition}
+
+\section{Schwarzschild multi-target placement, resolvents, and echo spacing}\label{sec:schw}
+
+\subsection{Analytic normalization and exact transfer identity}\label{sec:schw_norm}
+Writing $u=e^{\sigma i\omega x}U(z_{\mathrm{r}})$ ($\sigma=\pm 1$) with $p_{\mathrm{s}}:=dz_{\mathrm{r}}/dx=z_{\mathrm{r}}(1-z_{\mathrm{r}})^2/2$,~\eqref{eq:rw_op} yields $2p_{\mathrm{s}}U''+(2p_{\mathrm{s}}'+4\sigma i\omega)U'-(\lambda_\ell-3+3z_{\mathrm{r}})U=0$. Expanding $U=\sum_{n\ge 0}U_n z_{\mathrm{r}}^n$ ($U_{-1}=0,U_0=1$) gives the exact three-term recurrence
+\[
+(n+1)(n+1+4\sigma i\omega)U_{n+1} = \bigl[2n(n+1)+\lambda_\ell-3\bigr]U_n - \bigl[(n-1)(n+1)-3\bigr]U_{n-1}.
+\]
+Because the companion matrix converges uniformly on $\ReP\omega>0$ compacts to $\begin{psmallmatrix}2&-1\\1&0\end{psmallmatrix}$ (spectral radius $1$), $U(z_{\mathrm{r}})$ and its $\omega$-derivatives converge locally uniformly on $|z_{\mathrm{r}}|<1$ with $z_{\mathrm{r}}\le e^{x/2-1}$ and $W(f,h)=2i\omega$. For the outgoing solution $g=e^{i\omega x}D_\infty(r)$ on the vertical ray $r=R+it$ ($R\ge 4,t\ge 0$), iterating
+\[
+D_\infty(r) = 1 + \int_r^{R+i\infty}\frac{e^{2i\omega(x(s)-x(r))}-1}{2i\omega}V_\ell(s)D_\infty(s)\,dx(s)
+\]
+converges factorially via $|V_\ell(s)dx(s)|\le(\lambda_\ell/|s|^2+6/|s|^3)|ds|$ and $\ImP(x(r+iu)-x(r))\ge u$, continuing analytically across the right half-plane and deforming to the real ray in the first quadrant. Approaching $\omega=i\eta_{\mathrm{i}}$ ($0<\eta_{\mathrm{i}}<1/4$) gives $g>0>g_x$ while $f,h>0$ and $f_x,h_x>0$ at $r=4$, so neither $A$ nor $B$ vanishes identically and their zeros are isolated.
+
+For a layer $q\in L^2_{\R}[0,w]$ on $x=-L+s$, set $F(s):=e^{-i\omega L}f(x)$, $H(s):=e^{i\omega L}h(x)$, $d_{\mathrm{s}}:=(B/A)e^{-2i\omega L}$, $P_{\mathrm{s}}:=F+d_{\mathrm{s}}H$, $t_{\mathrm{s}}:=2i\omega d_{\mathrm{s}}$, and kernel \leavevmode\phantomsection\label{nt:Ksu}$K(s,u):=[H(s)F(u)-F(s)H(u)]/(2i\omega)$. The perturbed left wave obeys $Y(s)=F(s)+\int_0^s K(s,u)q(u)Y(u)\,du$ ($K(u,u)=0,K_s(u,u)=1$). Since $W(Y,P_{\mathrm{s}})_s=-q Y P_{\mathrm{s}}$, integrating across $[0,w]$ gives the exact transfer identity
+\begin{equation}\label{eq:transfer}
+D_q := t_{\mathrm{s}} - \int_0^w P_{\mathrm{s}}(s)q(s)Y(s)\,ds.
+\end{equation}
+For $\eta_{\mathrm{i}}>\|q\|_1$, any $L^2$ decaying mode at $\omega=i\eta_{\mathrm{i}}$ satisfies $\|u'\|_2^2+\eta_{\mathrm{i}}^2\|u\|_2^2\le 2\|q\|_1\|u'\|_2\|u\|_2$, impossible; hence $D_q\not\equiv 0$ and its zeros are isolated poles.
+
+\subsection{Proofs of Schwarzschild placement, resolvent, and echo laws}\label{sec:schw_proofs}
+\begin{proof}[Proof of \cref{thm:schw_joint}]
+Stack the real and imaginary Taylor coefficients through degree $m_j-1$ of $t_{\mathrm{s},j}$ into $T$ and of $P_{\mathrm{s},j}F_j$ into $k_{\mathrm{s}}(s)$, let $J$ denote the linear map $q\mapsto\int_0^w k_{\mathrm{s}}q$, and set \leavevmode\phantomsection\label{nt:GLb}$G_L:=\int_0^w k_{\mathrm{s}}k_{\mathrm{s}}^t$, $Rv:=k_{\mathrm{s}}^t G_L^{-1}v$, $\rho_L:=\sqrt{T^t G_L^{-1}T}$, $\beta_L:=1/\sqrt{\lambda_{\min}(G_L)}$. Let $F_*,P_*,K_*$ bound the sums of absolute retained Taylor coefficients of $F,P_{\mathrm{s}},K$ across channels ($u\le s$), and set $C_0:=\sqrt{p_0 w}\,P_* F_*$, $h_0:=\sqrt{w}\,K_*$, $E_0(r):=C_0 r(e^{h_0 r}-1)$, where $p_0$ is the number of targets. Expanding the Volterra series for $Y$ in~\eqref{eq:transfer} and ordering the $n$ integrals bounds the $n$-th term by $C_0 h_0^{n-1}r^n/n!$ ($r=\|q\|_2$), giving $T=Jq+N(q)$ with $\|N(q)\|\le E_0(r)$ and Lipschitz constant $\le E_0'(r)$. Hence every feasible $q$ obeys $|T|\le C_0 r e^{h_0 r}$ and (when $G_L>0$) $\rho_L\le r+\beta_L E_0(r)$, giving the explicit lower bound $r\ge\rho_L/[1+\beta_L C_0(e^{h_0\rho_L}-1)]$. Conversely, whenever $\rho_L+\beta_L E_0(r_+)\le r_+$ and $\beta_L E_0'(r_+)<1$, the map $q\mapsto R(T-N(q))$ contracts on the closed $r_+$-ball in $\operatorname{span}(k_{\mathrm{s}})$, yielding an exact real solution with $\|q\|_2\le r_+$.
+
+As $L\to\infty$, $F=e^{-i\omega s}(1+O(e^{-L/2}))$, $H=e^{i\omega s}(1+O(e^{-L/2}))$, and $d_{\mathrm{s}}$ Taylor coefficients are $O((1+L)^{m_j-1}e^{-2b_j L})$, so $G_L-G_\infty=O(\epsilon_L)$. Any real linear dependence among the rows of $G_\infty$ gives a vanishing exponential polynomial with distinct exponents $\{-2i\omega_j,2i\overline{\omega}_j\}$ (since $a_j>0$); applying $\prod_{\gamma\neq\alpha}(\partial_s-\gamma)^{m_\gamma}$ isolates each exponent and forces every coefficient to zero, proving $G_\infty>0$. Thus $\beta_L$ is uniformly bounded, $\rho_L=Q_L(1+O(\epsilon_L))$, and taking $r_+=\rho_L+c\rho_L^2$ satisfies contraction for large $L$, proving the first equality of~\eqref{eq:schw_sharp}. For the energy norm $\cB_L(q)$, averaging $u(0)=u(y)-\int_0^y u'$ over $[0,1]$ yields $U_L:=\max_\ell\sqrt{L+1+1/\min_{[0,1]}V_\ell}$, while a plateau test equal to $1$ on $(-\infty,-D]$ linearly tapered to $0$ at $0$ gives $l_L:=[D^{-1}+\max_\ell\frac{\lambda_\ell}{4e}(2e^{-D/2}+16/D^2)]^{-1/2}$ and $l_L\|q\|_2\le\cB_L(q)\le U_L\|q\|_2$, establishing the second equality of~\eqref{eq:schw_sharp}. The size estimate~\eqref{eq:schw_sharp} follows by extracting the leading power of $L$ in the highest Taylor coefficient of $e^{-2i\omega_j L}(B_j/A_j)$. Finally, if $A_j(\omega_j)=0$, then $B_j(\omega_j)\neq 0$; rescaling $P_{\mathrm{s}}\mapsto H$, $t_{\mathrm{s}}\mapsto 2i\omega$ gives a fixed nonzero $|T|$ in $|T|\le C_0 r e^{h_0 r}$, precluding $\|q\|_2\to 0$.
+\end{proof}
+
+\begin{corollary}[Finite pole-shift exclusion and moving-window resolvent]\label{cor:transport_res}
+\leavevmode\phantomsection\label{nt:RL}On any closed disc $|\omega-\omega_0|\le\Delta_{\mathrm{d}}$ in $\{a>0,b>0\}$ whose boundary contains no unperturbed zeros of $B$, setting $P_{\mathrm{s}}=AF+Be^{-2i\omega L}H$ and $t_{\mathrm{s}}=2i\omega B e^{-2i\omega L}$, moving a pole across the boundary along $\theta q$ ($\theta\in[0,1]$) requires $\cB_L(q)\ge l_L\min_{|\omega-\omega_0|=\Delta_{\mathrm{d}}}|t_{\mathrm{s}}|/[C_0\exp(h_0|t_{\mathrm{s}}|/C_0)]$; below this threshold the total multiplicity inside the disc is conserved by Rouch\'e's theorem. Moreover, at any fixed $A B\neq 0$ with $b>0$, the outgoing cutoff resolvent $\cR_{0,L}$ from layer $L^2[0,w]$ into local layer wave energy satisfies
+\begin{equation}\label{eq:res_gain}
+\|\cR_{0,L}\| = \frac{|A/B|}{\sqrt{2}}\frac{1-e^{-2bw}}{2b}\,e^{2bL}\bigl[1+O(e^{-L/2}+e^{-2bL})\bigr].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At a boundary crossing, $|t_{\mathrm{s}}|\le C_0 r e^{h_0 r}$ forces either $r\ge|t_{\mathrm{s}}|/C_0$ or substituting $r<|t_{\mathrm{s}}|/C_0$ in the exponent gives the stated bound. For $\cR_{0,L}$, the Green kernel is $-Y(s)Z(u)/W(Y,P_{\mathrm{s}})$ ($u\le s$, symmetric), whose leading unperturbed term after dividing by $-t_{\mathrm{s}}$ is $v(s)v(u)$ with $v(s)=e^{-i\omega s}$; testing against $\overline{v}$ gives source norm $\|v\|_2$ and output energy norm $\sqrt{2}|\omega|\|v\|_2(1+O(e^{-L/2}))$, dividing by $|t_{\mathrm{s}}|=2|\omega B/A|e^{-2bL}$ yields~\eqref{eq:res_gain}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:echo_pair}]
+Replace the pair of equations at $\omega$ and $\omega+\xi/L$ by the first evaluation and the divided difference $(\cdot(\omega+\xi/L)-\cdot(\omega))/(\xi/L)$ (derivative at $\xi=0$). The norm of a divided difference is bounded by the derivative supremum along the segment, which is submultiplicative under products. Hence the Volterra estimates of \cref{thm:schw_joint} hold uniformly in bounded $\xi$, with $G_L-G_*=O(L^{-1}+Le^{-2bL}+e^{-L/2})$ and $\|T_\xi\|=O(Le^{-2bL})$. Contraction gives $\inf\cB_L=\sqrt{L}(T_\xi^t G_*^{-1}T_\xi)^{1/2}(1+O(L^{-1}))$. Factoring out $e^{-2i\omega L}$, the second component of $T_\xi$ is $L c(\omega)(e^{-2i\xi}-1)/\xi+O(1)$ while the first is $c(\omega)\neq 0$; equivalence of $G_*^{-1}$ with the Euclidean norm yields~\eqref{eq:echo_law}, and simple zeros of $\sin\xi/\xi$ at nonzero $k\pi$ give crossover width $O(L^{-1})$ in $\xi$, i.e., $O(L^{-2})$ in frequency.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_schwarzschild_cost_and_echoes.pdf}
+\caption{\textbf{(a)} Axial $\ell=2$ Schwarzschild placement costs $Q_L$ (\cref{thm:schw_joint}) for targets shifted by $+0.01$ from the fundamental ($n=0$) and first two overtones ($n=1,2$). \textbf{(b)} Close-pair echo-spacing cost ratio (\cref{thm:echo_pair}) at $L=90$ and $L=180$ anchored on GW250114 [G,O] 220 (LVK spectroscopy~\cite{LVK25} with GWOSC mass/redshift~\cite{GWOSC}, defined in \cref{sec:gw250114}), illustrating the $O(L)$ coalescence penalty versus $O(1)$ drops at $\Delta\omega=k\pi/L$.}
+\label{fig:schw_echo}
+\end{figure}
+
+\section{Rotating Kerr spin \texorpdfstring{$-2$}{-2} flux exclusion and pole confinement}\label{sec:kerr}
+
+\subsection{Angular branch, radial waves, and global determinant isolation}\label{sec:kerr_setup}
+Put \leavevmode\phantomsection\label{nt:kerrang}$y_{\theta}:=\cos\theta$, $c_{\mathrm{a}}:=a\omega$, and $S=(1+y_\theta)^2 P_{\mathrm{a}}$ in the regular spin $-2$, $m=2$ angular equation $-[(1-y_\theta^2)S']'+[(2-2y_\theta)^2/(1-y_\theta^2)+2-4c_{\mathrm{a}}y_\theta-c_{\mathrm{a}}^2 y_\theta^2]S=ES$. On polynomials with weight $(1+y_\theta)^4$, the zero-parameter operator $D_{\mathrm{a}}:=-(1-y_\theta^2)\partial_{y_\theta}^2+(6y_\theta-4)\partial_{y_\theta}+4$ is symmetric and diagonalized by the orthonormal polynomials with eigenvalues $d_n=n(n+5)+4$. Multiplication $V_{\mathrm{a}}:=-4c_{\mathrm{a}}y_\theta-c_{\mathrm{a}}^2 y_\theta^2$ is pentadiagonal with operator norm $\le 4|c_{\mathrm{a}}|+|c_{\mathrm{a}}|^2<3$ under~\eqref{eq:kerr_dom}. On $|z-4|=3$, $\|(z-D_{\mathrm{a}})^{-1}\|\le 1/3$, so Schur complement reduction yields a unique simple holomorphic branch $E(a\omega)$ inside $|z-4|<3$ with super-geometrically decaying eigenfunction coefficients.
+
+At the horizon $t_{\mathrm{r}}:=r-r_+$, $\partial_x=t_{\mathrm{r}}p_{\mathrm{h}}(t_{\mathrm{r}})\partial_{t_{\mathrm{r}}}$ with $p_{\mathrm{h}}=(d_{\mathrm{h}}+t_{\mathrm{r}})/H_{\mathrm{K}}$ and $p_{\mathrm{h}}(0)=2\kappa$. Substituting $t_{\mathrm{r}}^{\pm ik/(2\kappa)}\sum_{n\ge 0}c_n t_{\mathrm{r}}^n$ into~\eqref{eq:kerr_canon} gives nonzero denominators $n(n\pm ik/\kappa)$ and analytic horizon waves $f,h$ normalized to $e^{\mp ikx}(1+O(e^{2\kappa x}))$ with $W(f,h)=2ik$. At infinity, putting $R=e^{i\omega x}r^3 D_\infty(r)$ and $J_\infty:=i\omega H_{\mathrm{K}}/\Delta+3/r$ yields $D_\infty''+P_\infty D_\infty'+C_\infty D_\infty=0$ where $P_\infty=2i\omega+O(r^{-1})$ and the $O(r^{-1})$ terms proportional to $i\omega$ in $C_\infty$ cancel identically ($6-2+4-8=0$), leaving $C_\infty=O(r^{-2})$. Iterating along the upward vertical ray constructs the holomorphic outgoing wave $g=\sqrt{H_{\mathrm{K}}}\Delta^{-1}e^{i\omega x}r^3 D_\infty=Af+Bh$.
+
+To prove determinant isolation for \emph{every} real $q\in L^2_{\R}[0,w]$, test $\omega=U_{\mathrm{t}}+iV_{\mathrm{t}}$ with $U_{\mathrm{t}}=V_{\mathrm{t}}=3/5$ (inside~\eqref{eq:kerr_dom} for all $0\le a\le 3/4$). Taking the angular inner product yields $\ImP\Lambda=2aV_{\mathrm{t}}[aU_{\mathrm{t}}(1-\langle y_\theta^2\rangle)-2\langle y_\theta\rangle-2]\le 2a^2 U_{\mathrm{t}}V_{\mathrm{t}}$, hence
+\[
+\tfrac{1}{2}H_{\mathrm{K}}^2\ImP Q \ge (U_{\mathrm{t}}H_{\mathrm{K}}-2a)[V_{\mathrm{t}}H_{\mathrm{K}}+2(r-1)]-U_{\mathrm{t}}\Delta(4r+a^2 V_{\mathrm{t}})>0
+\]
+for all $r>r_+$, because the right-hand side decreases in $a$ and at $a=3/4$ expands in positive powers of $r-1.65$ with strictly positive coefficients $(1.6030785,2.97591,2.8431,1.176,0.36)$ ($r_+>1.65$). Since $\partial_x\cJ(Y)=-(\ImP Q)|Y|^2$, no nontrivial solution can decay at both ends; hence the perturbed Wronskian is not identically zero on~\eqref{eq:kerr_dom}.
+
+\subsection{Proofs of Kerr flux reachability, fast damping, and depth cutoff}\label{sec:kerr_proofs}
+\begin{proof}[Proof of \cref{thm:kerr_flux}]
+At a pole, $\cJ(Y)(x_1)=\gamma^2\cJ(g)(x_1)$ ($\gamma>0$) while $\cJ(Y)(x_0)=\cJ(f)(x_0)<0$; integrating $\partial_x\cJ(Y)=-(\ImP Q)|Y|^2$ proves necessity of $\cJ(g)(x_1)<0$ when $\ImP Q>0$. Conversely, choose an interior subinterval $[l_1,r_1]\subset(x_0,x_1)$ with $f(l_1)g(r_1)\neq 0$, taking $r_1$ sufficiently close to $x_1$ that $\cJ(g)(r_1)<0$ when $\ImP Q>0$ (and $l_1$ sufficiently close to $x_0$ that $\cJ(f)(l_1)<0$ when $\ImP Q<0$), and pick $\gamma>0$ so $I_{\mathrm{cur}}:=\cJ(f)(l_1)-\gamma^2\cJ(g)(r_1)>0$ (resp.\ $<0$ when $\ImP Q<0$). Construct a smooth strictly positive amplitude $p_{\mathrm{a}}$ matching $|f|$ on a short collar at $l_1$ and $\gamma|g|$ at $r_1$ by interpolating down to a small positive constant and adding a positive smooth bump scaled so $\int_{l_1}^{r_1}(\ImP Q)p_{\mathrm{a}}^2\,dx=I_{\mathrm{cur}}$. Setting $j(x)=\cJ(f)(l_1)-\int_{l_1}^x(\ImP Q)p_{\mathrm{a}}^2$, $\phi'=j/p_{\mathrm{a}}^2$, and $q=\ReP Q+p_{\mathrm{a}}''/p_{\mathrm{a}}-(j/p_{\mathrm{a}}^2)^2$ produces a smooth real compact layer realizing $p_{\mathrm{a}}e^{i\phi}$, matching $f$ at $l_1$ and $e^{i\phi_1}\gamma g$ at $r_1$. For the resolvent when $\cJ(g)(x_1)\ge 0$, integrating $\ImP(\overline{Y}F_{\mathrm{src}})$ gives $\ImP\int\overline{Y}F_{\mathrm{src}}=\cJ(Y)(x_0)-\cJ(Y)(x_1)-\int(\ImP Q)|Y|^2\le -(\min\ImP Q)\|Y\|_2^2$, whence Cauchy--Schwarz yields norm $\le 1/\min\ImP Q$.
+
+For $0<b<2\kappa$, $\ImP Q\to 2u_{\mathrm{K}}\eta>0$ near the horizon while $h$ dominates $g=Af+Bh$ when $B\neq 0$, making $\cJ(g)(-D)/|Be^{-ikD}|^2\to u_{\mathrm{K}}>0$ and excluding every compact off-spectrum set uniformly. On the boundary of a small disc around an unperturbed $p$-fold zero $\omega_0$ of $B$, uniform exclusion preserves the root count $p$ along $\theta q$. Setting $Z_{\mathrm{r}}:=(B/A)e^{-2ikD}$, dividing $g,g_x$ at $-D$ by $Ae^{ikD}$ yields
+\begin{equation}\label{eq:cur_Z}
+\frac{\cJ(g)(-D)}{|Ae^{ikD}|^2} = u_{\mathrm{K}}(|Z_{\mathrm{r}}|^2-1) - 2\eta\ImP Z_{\mathrm{r}} + O(e^{-2\kappa D})(1+|Z_{\mathrm{r}}|)^2.
+\end{equation}
+Since $|B/A|\ge c|\omega-\omega_0|^p$, reachability forces $|\omega-\omega_0|=O(e^{-2(\min\eta)D/p})$, hence $Z_{\mathrm{r}}=z_{\mathrm{p}}(1+o(1))$. Completing the square in~\eqref{eq:cur_Z} yields $|z_{\mathrm{p}}-i\eta_0/u_{\mathrm{K},0}|^2<1+(\eta_0/u_{\mathrm{K},0})^2$ and~\eqref{eq:kerr_disp}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:kerr_fast}]
+For $b_j>2\kappa$, $\ImP k_j=2\kappa-b_j<0$ and horizon series errors are $O(e^{-2\kappa L})$, so the Volterra, Gram, and contraction arguments of \cref{thm:schw_joint} carry over verbatim with $k_j$ replacing $\omega_j$. Inverting the tortoise relation gives $e^{2\kappa L}W_0(-L+\sigma)=W_\infty(\sigma)+O(e^{-2\kappa L})$; taking $e^{-2\kappa L}v$ as the unknown weights every row by the strictly positive smooth function $W_\infty$, preserving Gram positivity and giving $\inf\|v\|_2=e^{2\kappa L}\sqrt{T^t G_v^{-1}T}(1+O(\epsilon_L))$. At $b=2\kappa$, $B\neq 0$, the undivided normalization gives $|t_{\mathrm{s}}|=2|kB|>0$ with bounded kernels, preventing $\|q\|_2\to 0$.
+\end{proof}
+
+\begin{corollary}[Single depth cutoff]\label{cor:single_cutoff}
+Under~\eqref{eq:kerr_dom} with $b>0$, the polynomial $N_{\mathrm{K}}(t_{\mathrm{r}}):=H_{\mathrm{K}}^2\ImP Q$ in $t_{\mathrm{r}}=r-r_+$ has all four nonconstant coefficients strictly negative and constant term $2u_{\mathrm{K}}\eta H_{\mathrm{K}}(r_+)^2$. Hence for $0<b<2\kappa$, $N_{\mathrm{K}}$ has a unique positive root $t_{\mathrm{r},*}>0$, defining the unique exterior tortoise turn coordinate $x_*=-D_*:=x(r_++t_{\mathrm{r},*})$, and for $D+w\ge D_*$, $D>0$, $B\neq 0$, a target is reachable if and only if $D<D_c$ as defined in~\eqref{eq:Dc_def}. For $b\ge 2\kappa$, every fixed target in~\eqref{eq:kerr_dom} is reachable at large $L$.
+\end{corollary}
+
+\begin{proof}
+Using $\ImP\Lambda\ge -2a^2 b U_{\mathrm{r}}$ ($U_{\mathrm{r}}:=\ReP\omega>a/r_+$), direct expansion gives
+\begin{multline*}
+N_{\mathrm{K}} = -4U_{\mathrm{r}}r^3+12U_{\mathrm{r}}r^2-4a^2 U_{\mathrm{r}}(r+1)-8a(r-1) \\
+-2b\bigl[U_{\mathrm{r}}(r^4+a^2r^2+2a^2r)-2aH_{\mathrm{K}}\bigr]-(\ImP\Lambda+2a^2bU_{\mathrm{r}})\Delta,
+\end{multline*}
+whose derivatives of orders $1,\dots,4$ at $r_+$ are strictly negative. Thus $\ImP Q>0$ on $(-\infty,x_*)$ and $\ImP Q<0$ on $(x_*,\infty)$ when $0<b<2\kappa$. On $D\ge D_*$, $\cJ(g)(-D)$ increases strictly in $D$ and tends to $+\infty$ when $B\neq 0$, yielding~\eqref{eq:Dc_def} via \cref{thm:kerr_flux}; when $D<D_*$, placing the amplitude bump inside the open interval where $\ImP Q<0$ achieves reachability. When $b\ge 2\kappa$, $N_{\mathrm{K}}<0$ throughout and \cref{thm:kerr_flux} applies directly.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_kerr_flux_and_confinement.pdf}
+\caption{\textbf{(a)} Normalized Kerr spin $-2$ outgoing current $j(x)=\ImP(g_x/g)$ and $2\ImP Q(x)$ at $a=0.68$ for GW250114 [K] central (current crossing $D_c=5.83>D_*=3.87$) versus [G,O] mixed (positive current at the turn $D_*=3.76$, turn-limited). \textbf{(b)} Limiting reachable discs in the rescaled $z_{\mathrm{p}}$-plane (\cref{thm:kerr_flux}) for $\eta_0/u_{\mathrm{K},0}=0$, $0.45$, and GW250114 [K] ($2.56$).}
+\label{fig:kerr_flux}
+\end{figure}
+
+\section{Sign-change cutoff blow-up and universal concentration}\label{sec:signchange}
+
+We define the two dimensionless variational constants appearing in \cref{thm:sign_change}:
+\begin{itemize}
+\item \emph{Entrance constant $\cA$:} over $T\ge 0$, $v_{\mathrm{r}}\in L^2_{\R}[0,T]$, $y''=v_{\mathrm{r}}y$, $(y,y')(0)=(1,0)$, and $P_{\mathrm{en}}(y,y')=(y+y')/2$, set $\cA=\sup|P_{\mathrm{en}}(y,y')(T)|\exp[-(3T+\int_0^T v_{\mathrm{r}}^2)/4]$.
+\item \emph{Exit constant $\cBex$:} over real $h_{\mathrm{e}}''=v_{\mathrm{r}}h_{\mathrm{e}}$ ($v_{\mathrm{r}}\in L^2_{\mathrm{loc}}(\R)$) with $h_{\mathrm{e}}=e^z$ far left and $h_{\mathrm{e}}=c/(1+d(z-R))^2$ for $z\ge R>0$ ($c\neq 0,d>0$), set $I_{\mathrm{e}}(h_{\mathrm{e}})=\int_{\R}(-z)h_{\mathrm{e}}^2\,dz$, $E_{\mathrm{e}}(v_{\mathrm{r}})=\int_{\R}(v_{\mathrm{r}}^2-\1_{z<0})\,dz$, and $\cBex=\sup_{I_{\mathrm{e}}>0}I_{\mathrm{e}}(h_{\mathrm{e}})\exp[-E_{\mathrm{e}}(v_{\mathrm{r}})/2]$.
+\end{itemize}
+
+\begin{proof}[Proof of \cref{thm:sign_change}]
+\emph{Step~1 (Growth deficit and explicit constant brackets).} For $y''=(v_{\mathrm{r}}+e_{\mathrm{r}})y$ with real $v_{\mathrm{r}}$, complex $e_{\mathrm{r}}$, and state $X_{\mathrm{s}}=(y,y')$, differentiating $\log|X_{\mathrm{s}}|^2$ and using $2|yy'|\le|X_{\mathrm{s}}|^2$ gives, for every real $v_{\mathrm{r}}$,
+\begin{equation}\label{eq:growth_def}
+(\log|X_{\mathrm{s}}|^2)' \le |1+v_{\mathrm{r}}|+|e_{\mathrm{r}}| \le \frac{3+v_{\mathrm{r}}^2}{2} - \frac{(v_{\mathrm{r}}-1)^2}{4} + |e_{\mathrm{r}}|
+\end{equation}
+(since the residual is $(v_{\mathrm{r}}-1)^2/4\ge 0$ for $v_{\mathrm{r}}\ge -1$ and $(v_{\mathrm{r}}+3)^2/4\ge 0$ for $v_{\mathrm{r}}<-1$). Testing $T=0$ and applying~\eqref{eq:growth_def} gives $1/2\le\cA\le 1/\sqrt{2}$. Integrating~\eqref{eq:growth_def} from $-\infty$ to $z\le 0$ gives $h_{\mathrm{e}}^2+(h_{\mathrm{e}}')^2\le 2\exp(3z/2+E_{\mathrm{e}}(v_{\mathrm{r}})/2)$, whence $\cBex\le 8/9$. Continuing $h_{\mathrm{e}}(z)=e^z$ from $z=-2$ by the $C^1$ cosine arc $A\cos(\frac{3}{4}(z-z_0))$ on $[-2,z_1]$ ($A=\frac{5}{3}e^{-2}$, $z_0=-2+\frac{4}{3}\arctan(4/3)$, $z_1=z_0+\frac{\pi}{3}\simeq 0.2836>0$, where $v_{\mathrm{r}}=-9/16$) and the exact admissible tail $h_{\mathrm{e}}(z_1)/[1+\frac{3}{8}(z-z_1)]^2$ on $[z_1,\infty)$ ($h_{\mathrm{e}}(z_1)=\frac{5}{3\sqrt{2}}e^{-2}$, $\int_{z_1}^\infty v_{\mathrm{r}}^2=12(3/8)^3=81/128$) gives $I_{\mathrm{e}}(h_{\mathrm{e}})\simeq 0.060773$, $E_{\mathrm{e}}(v_{\mathrm{r}})=\frac{81}{256}(z_1+2)+\frac{81}{128}-2\simeq -0.644645$, and $\cBex\ge I_{\mathrm{e}}e^{-E_{\mathrm{e}}/2}\simeq 0.083886>1/12>0$.
+
+\emph{Step~2 (Finite exclusion bound and lower limit).} In \leavevmode\phantomsection\label{nt:signaux}$t_{\mathrm{s}}:=x_1-x$, write $V_{\mathrm{im}}(t_{\mathrm{s}}):=\ImP Q(x_1-t_{\mathrm{s}})$ ($<0$ on $[0,\delta)$, $>0$ on $(\delta,w]$) and normalize $Y(0)=1$, $Y_{t_{\mathrm{s}}}(0)=-(s_1+ij_1)$ ($j_1\to j_*>0$, $j_0<0$). Integrating $\partial_x\cJ(Y)=-(\ImP Q)|Y|^2$ across $[x_0,x_1]$ gives $j_1=\cJ(Y)(x_0)+\int_0^w(-V_{\mathrm{im}})|Y|^2\,dt_{\mathrm{s}}$ with $\cJ(Y)(x_0)<0$, whence
+\[
+j_1 \le \int_0^w (-V_{\mathrm{im}})|Y|^2\,dt_{\mathrm{s}} \le \int_0^\delta (-V_{\mathrm{im}})|Y|^2\,dt_{\mathrm{s}}.
+\]
+Applying the second inequality and rescaling to $kt_{\mathrm{s}}/\delta$ ($k>0$) in~\eqref{eq:growth_def} with $R_q:=\delta^{3/2}\|q\|_{L^2(0,\delta)}$, $S_0\ge\sup_{[0,\delta)}[-V_{\mathrm{im}}(t_{\mathrm{s}})/(\delta-t_{\mathrm{s}})]$, and $B_0\ge\sup_{[0,\delta]}|Q|$ yields
+\begin{equation}\label{eq:finite_excl}
+j_1 \le \frac{4 S_0\delta^2}{9k^2}\!\left(1+\frac{|s_1+ij_1|^2\delta^2}{k^2}\right)\exp\!\left(\frac{3k}{2}+\frac{R_q^2}{2k^3}+\frac{B_0\delta^2}{k}\right).
+\end{equation}
+Putting $u=\rho_{\mathrm{d}}t_{\mathrm{s}}$, $z=u-\lambda_{\mathrm{d}}$, $v_{\mathrm{r}}=q/\rho_{\mathrm{d}}^2$, and excess $H_\delta:=\int_0^{\rho_{\mathrm{d}}w}m(u/\rho_{\mathrm{d}})^2 v_{\mathrm{r}}(u)^2\,du-\lambda_{\mathrm{d}}$ ($m=1$ for $C_q$, $W_*/W_0$ for $W_* C_v$), since $m(u/\rho_{\mathrm{d}})^2\ge 1-C\delta$ on $[0,\rho_{\mathrm{d}}w]$ (with $m>1$ on $(\delta,w]$), any sequence with bounded $H_\delta$ satisfies $\int_0^{\rho_{\mathrm{d}}w}v_{\mathrm{r}}^2\,du\le\lambda_{\mathrm{d}}+O(1)$ and retains $v_{\mathrm{r}}$ uniformly bounded in $L^2_{\mathrm{loc}}$ by the global deficit $-(v_{\mathrm{r}}-1)^2/4$ in~\eqref{eq:growth_def}, forcing $(v_{\mathrm{r}}-1)^2$ to be uniformly integrable on $[0,\lambda_{\mathrm{d}}]$. Moreover, integrating~\eqref{eq:growth_def} from $0$ to $\lambda_{\mathrm{d}}+z$ ($z\le 0$) using $\int_0^{\lambda_{\mathrm{d}}+z}v_{\mathrm{r}}^2\,du\le\lambda_{\mathrm{d}}+O(1)$ yields $e^{-2\lambda_{\mathrm{d}}}|X_{\mathrm{s}}(Y)(\lambda_{\mathrm{d}}+z)|^2\le C e^{3z/2}$. Splitting the stretched interval into entrance $[0,T]$, plateau $[T,\lambda_{\mathrm{d}}-N]$, and exit $z\in[-N,\infty)$ extracts weak limits on entrance and exit: $e^{-\lambda_{\mathrm{d}}}Y(\lambda_{\mathrm{d}}+z)\to h_{\mathrm{e}}(z)$ locally in $C^1$, solving $h_{\mathrm{e}}''=v_{\mathrm{r}}h_{\mathrm{e}}$ on $\R$ with $v_{\mathrm{r}}-1\in L^2(-\infty,0)$, $v_{\mathrm{r}}\in L^2(0,\infty)$, and strictly positive deficit loss unless $v_{\mathrm{r}}\to 1$ in $L^2$ across the plateau. The decay $h_{\mathrm{e}}(z)^2+h_{\mathrm{e}}'(z)^2\le C e^{3z/2}\to 0$ as $z\to-\infty$ selects $h_{\mathrm{e}}$ as the recessive solution at $-\infty$, whence $h_{\mathrm{e}}'/h_{\mathrm{e}}\to 1$ as $z\to-\infty$ because $v_{\mathrm{r}}-1\in L^2(-\infty,0)$ (its ratio $\eta_{\mathrm{r}}=(h_{\mathrm{e}}'-h_{\mathrm{e}})/(h_{\mathrm{e}}'+h_{\mathrm{e}})$ solves $\eta_{\mathrm{r}}'=-2\eta_{\mathrm{r}}+\frac{1}{2}(v_{\mathrm{r}}-1)(1-\eta_{\mathrm{r}})^2$ and cannot remain bounded away from $0$ as $z\to-\infty$). Keeping the full first inequality $j_1\le\int_0^w(-V_{\mathrm{im}})|Y|^2\,dt_{\mathrm{s}}$, passing to the limit on $[-N,0]$ directly and applying Fatou's lemma to the nonnegative tail integral $\int_0^{\rho_{\mathrm{d}}(w-\delta)}(\rho_{\mathrm{d}}V_{\mathrm{im}}/S)|e^{-\lambda_{\mathrm{d}}}Y|^2\,dz$ yields $\int_0^\infty z h_{\mathrm{e}}^2\,dz<\infty$ and $j_*\le S I_{\mathrm{e}}(h_{\mathrm{e}})$.
+
+For each fixed large $N>0$, define $T_N:=\lambda_{\mathrm{d}}-N$, $a_N:=\frac{1}{2}e^N(h_{\mathrm{e}}(-N)+h_{\mathrm{e}}'(-N))$, $E_N:=\int_{-N}^\infty(v_{\mathrm{r}}^2-\1_{z<0})\,dz$, and split the unweighted excess into $H_{\mathrm{en},\delta}(N):=\int_0^{T_N}(v_{\mathrm{r}}^2-1)\,du$ and $H_{\mathrm{ex},\delta}(N):=\int_{-N}^{\rho_{\mathrm{d}}w-\lambda_{\mathrm{d}}}(v_{\mathrm{r}}^2-\1_{z<0})\,dz$. From $m^2\ge 1-C\delta$ and $\int_0^{\rho_{\mathrm{d}}w}v_{\mathrm{r}}^2\,du\le\lambda_{\mathrm{d}}+O(1)$ above, we have the additivity bound $H_{\mathrm{en},\delta}(N)+H_{\mathrm{ex},\delta}(N)\le H_\delta+O(\delta\lambda_{\mathrm{d}})$. Let $\tilde Y$ solve $\tilde Y''=v_{\mathrm{r}}\tilde Y$ with $(\tilde Y,\tilde Y')(0)=(1,0)$; comparing $Y$ ($Y'(0)=O(\delta/\lambda_{\mathrm{d}})$, $|e_{\mathrm{r}}|=O(\delta^2/\lambda_{\mathrm{d}}^2)$) against $\tilde Y$ via~\eqref{eq:growth_def} gives $e^{-\lambda_{\mathrm{d}}}|(Y-\tilde Y,Y'-\tilde Y')(T_N)|=O(\delta/\lambda_{\mathrm{d}})\to 0$. Applying the definition of $\cA$ to $\tilde Y$ on $[0,T_N]$ yields $|e^{-\lambda_{\mathrm{d}}}P_{\mathrm{en}}(Y,Y')(T_N)|\le\cA e^{-N}\exp(H_{\mathrm{en},\delta}(N)/4)+o(1)$. Letting $\delta\downarrow 0$ and using weak lower semicontinuity $E_N\le\liminf_{\delta\downarrow 0}H_{\mathrm{ex},\delta}(N)$ together with the additivity bound proves
+\[
+|a_N| \le \cA\exp\!\left(\frac{\liminf_{\delta\downarrow 0}H_\delta - E_N}{4}\right).
+\]
+
+To bound the normalized exit factor $I_{\mathrm{e}}(h_{\mathrm{e}})a_N^{-2}e^{-E_N/2}$ at fixed large $N$, note first that $\int_0^\infty z h_{\mathrm{e}}^2<\infty$ and $v_{\mathrm{r}}\in L^2(0,\infty)$ imply $|h_{\mathrm{e}}(z)|+|h_{\mathrm{e}}'(z)|=o(z^{-1/2})$ as $z\to\infty$ by Gagliardo--Nirenberg on unit intervals. On the right, for each large $R$, let $R_*\ge R$ maximize $|h_{\mathrm{e}}|$ on $[R,\infty)$: either $h_{\mathrm{e}}'(R_*)=0$ arbitrarily far out, or $|h_{\mathrm{e}}|$ is eventually nonincreasing and $w_{\mathrm{e}}:=-h_{\mathrm{e}}'/h_{\mathrm{e}}\ge 0$ solves $w_{\mathrm{e}}'=w_{\mathrm{e}}^2-v_{\mathrm{r}}$ globally, forcing $w_{\mathrm{e}}(z)\to 0^+$ (if $w_{\mathrm{e}}(z_1)\ge 2\epsilon$ where $\int_{z_1}^\infty v_{\mathrm{r}}^2<\epsilon^3$, then $|v_{\mathrm{r}}|\le\epsilon^2/2+v_{\mathrm{r}}^2/(2\epsilon^2)$ gives $w_{\mathrm{e}}'\ge\frac{1}{2}w_{\mathrm{e}}^2-\frac{v_{\mathrm{r}}^2}{2\epsilon^2}$, keeping $w_{\mathrm{e}}>\epsilon$ and forcing $(-1/w_{\mathrm{e}})'\ge\frac{1}{2}-\frac{v_{\mathrm{r}}^2}{2\epsilon^4}$ to blow up in finite time). Thus along $R_k\to\infty$ we have $0\le w_{\mathrm{e}}(R_k)\to 0$ and $R_k h_{\mathrm{e}}(R_k)^2\to 0$; taking $\mu_k=\max(w_{\mathrm{e}}(R_k),(R_k h_{\mathrm{e}}(R_k)^2)^{1/2})\to 0^+$, linearly ramping $w_{\mathrm{e}}$ to $2\mu_k$ over $[R_k,R_k+1]$, and attaching $h_{\mathrm{e}}(R_k+1)/[1+\mu_k(z-R_k-1)]^2$ on $[R_k+1,\infty)$ introduces right-tail errors $O(\mu_k^2+\mu_k^3+(R_k h_{\mathrm{e}}(R_k)^2)^{1/2}+R_k^{-1})\to 0$. On the left, normalize $h_{\mathrm{e}}/a_N$ on $[-N,\infty)$ (where $(h_{\mathrm{e}}/a_N)(-N)=e^{-N}(1+o_N(1))$ and $(h_{\mathrm{e}}'/a_N)(-N)=e^{-N}(1+o_N(1))$ since $h_{\mathrm{e}}'/h_{\mathrm{e}}\to 1$), set $\tilde v_{\mathrm{r}}=1$ on $(-\infty,-N-1]$, and match smoothly to $e^z$ over $[-N-1,-N]$; because $v_{\mathrm{r}}-1\in L^2(-\infty,0)$ bounds $e^{-C\sqrt{|z|}}\lesssim |e^{-z}h_{\mathrm{e}}(z)|\lesssim e^{C\sqrt{|z|}}$ on $z\le 0$ (so $|a_N|\asymp e^{O(\sqrt{N})}$ while $\int_{-\infty}^{-N}(-z)e^{2z+2C\sqrt{|z|}}\,dz=O(Ne^{-2N+2C\sqrt{N}})$), the normalized trial is admissible with $E_{\mathrm{e}}=E_N+o_N(1)+o_k(1)$ and $I_{\mathrm{e}}=(1+o_N(1))I_{\mathrm{e}}(h_{\mathrm{e}})/a_N^2+o_k(1)$. Letting $k\to\infty$ yields $I_{\mathrm{e}}(h_{\mathrm{e}})a_N^{-2}e^{-E_N/2}\le\cBex(1+o_N(1))$. Multiplying by $a_N^2 e^{E_N/2}\le\cA^2\exp(\liminf_{\delta\downarrow 0}H_\delta/2)$ cancels $(a_N,E_N)$ identically, and letting $N\to\infty$ gives $j_*\le S I_{\mathrm{e}}(h_{\mathrm{e}})\le S\cA^2\cBex e^{\liminf H_\delta/2}$, proving the lower half of~\eqref{eq:sign_blowup} and strong $L^2$ concentration $q(\delta s)/\rho_{\mathrm{d}}^2\to\1_{[0,1]}(s)$.
+
+\emph{Step~3 (Recovery construction and attainment).} Fix near-optimal entrance trial on $[0,T]$ and exit trial $h_{\mathrm{e}}$ on $[-N,R]$ ($h_{\mathrm{e}}=e^z$ left of $-N$, $c/(1+d(z-R))^2$ at $R$), glue them via $v_{\mathrm{r}}=(1+c_0/\lambda_{\mathrm{d}})^2$ on $[T,\lambda_{\mathrm{d}}-N]$, and continue beyond $t_R=(\lambda_{\mathrm{d}}+R)/\rho_{\mathrm{d}}$ with the strictly positive damped amplitude $p(t)=p_R e^{B_{\mathrm{t}}(t-t_R)^2}/(1+d_\delta\rho_{\mathrm{d}}(t-t_R))^2$ tuned to match the left slope $s_0$ and exact current via $c_0$ (a root exists by continuity as $c_0$ varies over a compact interval). The tail beyond $t_R$ contributes $O(R^{-3}+1/\rho_{\mathrm{d}})$ to $H_\delta$, proving the matching upper limit in~\eqref{eq:sign_blowup}. Existence of an exact minimizer at fixed small $\delta$ follows by direct weak compactness in $L^2[0,w]$ since $q\mapsto Y$ is weakly-to-$C^1$ continuous.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_sign_change_blowup.pdf}
+\caption{\textbf{(a)} Sign-change cutoff blow-up (\cref{thm:sign_change}) for GW250114 [G,O] mixed data: exact \cref{thm:sign_change} bracket from $\cA\in[1/2,1/\sqrt{2}]$, $\cBex\in[1/12,8/9]$ compared against pure $\log(1/\delta)$. \textbf{(b)} Strong $L^2(0,\infty)$ concentration of the rescaled potential $q(\delta s)/\rho_{\mathrm{d}}^2\to\1_{[0,1]}(s)$ across $\delta=10^{-2},10^{-4},10^{-8}$.}
+\label{fig:sign_blowup}
+\end{figure}
+
+\section{Uniform signed projective transition across a current crossing}\label{sec:crossing}
+
+\begin{proof}[Proof of \cref{thm:proj_trans}]
+\emph{Step~1 (Sharp half-line square identity).} For arbitrary $M_{\mathrm{p}}>0$, $(a_0,d_0)\neq(0,0)$, real $v_{\mathrm{r}}\in L^2_{\R}(0,\infty)$, $y''=v_{\mathrm{r}}y$, $(y,y')(0)=(a_0,-d_0)$, and $m_{\mathrm{y}}:=\int_0^\infty y^2\le M_{\mathrm{p}}$, set $A_{\mathrm{p}}:=4d_0/M_{\mathrm{p}}-2a_0^3/M_{\mathrm{p}}^2$, $B_{\mathrm{p}}:=4a_0^3/M_{\mathrm{p}}^3-6d_0/M_{\mathrm{p}}^2$, $P_{\mathrm{m}}(s):=A_{\mathrm{p}}+B_{\mathrm{p}}\int_0^s y^2$, and $J_{\mathrm{p}}(m):=\int_0^m(A_{\mathrm{p}}+B_{\mathrm{p}}u)^2\,du$. Since $y,y'\to 0$ at $\infty$ (from $y,v_{\mathrm{r}}\in L^2$), integrating $v_{\mathrm{r}}P_{\mathrm{m}}y=P_{\mathrm{m}}y''$ by parts yields
+\begin{equation}\label{eq:halfline_sq}
+\begin{aligned}
+\int_0^\infty v_{\mathrm{r}}P_{\mathrm{m}}y &= A_{\mathrm{p}}d_0 + \frac{1}{3}B_{\mathrm{p}}a_0^3 = E_{\mathrm{p}} = J_{\mathrm{p}}(M_{\mathrm{p}}),\\
+\int_0^\infty v_{\mathrm{r}}^2 &= E_{\mathrm{p}} + \bigl(J_{\mathrm{p}}(M_{\mathrm{p}})-J_{\mathrm{p}}(m_{\mathrm{y}})\bigr) + \int_0^\infty (v_{\mathrm{r}}-P_{\mathrm{m}}y)^2.
+\end{aligned}
+\end{equation}
+Because $A_{\mathrm{p}}M_{\mathrm{p}}+B_{\mathrm{p}}M_{\mathrm{p}}^2/2=d_0$ and $A_{\mathrm{p}}M_{\mathrm{p}}^2/2+B_{\mathrm{p}}M_{\mathrm{p}}^3/3=a_0^3/3$, $P_{\mathrm{m}}$ cannot vanish identically, so $J_{\mathrm{p}}$ is strictly increasing and $E_{\mathrm{p}}>0$. Direct differentiation of $F_{\mathrm{p}}=L_{\mathrm{p}}/D_{\mathrm{p}}$ and $H_{\mathrm{p}}=-2(\log D_{\mathrm{p}})''$ verifies $F_{\mathrm{p}}(0)=a_0$, $F_{\mathrm{p}}'(0)=-d_0$, $\int_0^\infty F_{\mathrm{p}}^2=M_{\mathrm{p}}$, and $H_{\mathrm{p}}=F_{\mathrm{p}}(P_f-B_{\mathrm{p}}M_{\mathrm{p}}/D_{\mathrm{p}})=P_{\mathrm{m}}F_{\mathrm{p}}$, achieving equality in~\eqref{eq:halfline_sq} uniquely. On the unit circle $a_0^2+d_0^2=1$, $M_{\mathrm{p}}\ge c_1>0$ and $|a_0|+|n_{\mathrm{p}}|\ge c_2>0$, giving uniform decay $D_{\mathrm{p}}\asymp (1+s)(1+|n_{\mathrm{p}}|s)^2$, $|F_{\mathrm{p}}|\le C_1/[(1+s)(1+|n_{\mathrm{p}}|s)]$, $|P_f F_{\mathrm{p}}|\le C_2/(1+s)^2$, and $|H_{\mathrm{p}}|\le C_2/(1+s)^2$, so $K_{\mathrm{p}}$ and $\nu_{\mathrm{p}}$ are uniformly continuous and bounded.
+
+\emph{Step~2 (Uniform finite-layer lower bound).} In $s=(x_1-x)/\delta\in[0,T_{\delta}]$ (\leavevmode\phantomsection\label{nt:Tdel}$T_\delta:=w/\delta$), propagate the normalized exterior data $(a_0-d_0,d_0)$ across $[x_c,x_1]$ to obtain $Y(0)=a_0+O(\delta^2)$, $Y'(0)=-d_0+O(\delta^2)$, and exact current budget
+\[
+R_{\mathrm{cur}} := \frac{-\cJ(g)(x_1)}{\delta V_c} = M_{\mathrm{p}} + \delta\alpha_c(I_{\mathrm{p}}-M_{\mathrm{p}}) + O(\delta^2) = \int_0^{T_\delta}\frac{V_{\mathrm{im}}(\delta s)}{V_c}|Y|^2\,ds + \frac{|j_0|}{\delta V_c}|Y(T_\delta)|^2.
+\]
+Let $y=\ReP Y$, $v_{\mathrm{r}}=\delta^2 q(x_1-\delta s)$, $m_{\mathrm{y}}=\int_0^{T_\delta}y^2$, and apply~\eqref{eq:halfline_sq} on $[0,T_\delta]$ retaining the endpoint and $Q$ terms, which are $O(\delta^{3/2})$ since $|Y(T_\delta)|=O(\sqrt{\delta})$ and $|Y'(T_\delta)|=O(\sqrt{\delta})$. For any near-minimizing family, $m_{\mathrm{y}}\to M_{\mathrm{p}}$ and $v_{\mathrm{r}}-P_{\mathrm{m}}y\to 0$ in $L^2$, forcing $Y\to F_{\mathrm{p}}$ locally in $C^1$ and $v_{\mathrm{r}}\to H_{\mathrm{p}}$ in $L^2$. Expanding $V_{\mathrm{im}}(\delta s)/V_c=1+\delta\alpha_c(s-1)+O(\delta^2(1+s^2))$ and $m_w^2=1+2\delta b_w(1-s)+O(\delta^2(1+s)^2)$ (since $x=x_c+\delta(1-s)$ and $m_w=W_0(x_c)/W_0(x)$), the mass deficit $M_{\mathrm{p}}-m_{\mathrm{y}}\ge \delta\alpha_c(\int_0^{T_0}s|Y|^2-I_{\mathrm{p}})+O(\delta^2)$ (for any fixed cutoff $T_0$) inserts into $J_{\mathrm{p}}(M_{\mathrm{p}})-J_{\mathrm{p}}(m_{\mathrm{y}})=P_f^2(M_{\mathrm{p}}-m_{\mathrm{y}})+O((M_{\mathrm{p}}-m_{\mathrm{y}})^2)$ and combines with $2\delta b_w\int_0^{T_0}(1-s)v_{\mathrm{r}}^2\,ds$; letting $\delta\downarrow 0$ and then $T_0\to\infty$ gives the lower bound in~\eqref{eq:proj_law} uniformly across the compact parameter set.
+
+\emph{Step~3 (Matching recovery through interior zeros and algebraic range).} When $F_{\mathrm{p}}$ has an interior zero (precisely $a_0 n_{\mathrm{p}}<0$; since $n_{\mathrm{p}}=[2(1+r_{\mathrm{p}})^3+r_{\mathrm{p}}^3]/(3M_{\mathrm{p}})$ for $a_0=1+r_{\mathrm{p}},d_0=1$, this occurs if and only if $r_{\mathrm{p}}\in(-1,-2^{1/3}/(1+2^{1/3}))$), propagate the exact real potential $H_{\mathrm{p}}$ past the zero to a cut $S_\delta\asymp\delta^{-1/3}$ where $|F_{\mathrm{p}}|>0$, add an explicit compact mass adjustment on a fixed interior support to match $R_{\mathrm{cur}}$ to $O(\delta^2)$ (using $M_{\mathrm{p}}$-sensitivity even when $n_{\mathrm{p}}=0$ so $P_f=0$ cancels the diverging tail), and splice smoothly to a decaying positive amplitude matching $(s_0,j_0)$ at $T_\delta$. Computing $\int m_w^2 v_{\mathrm{r}}^2\,ds$ with $m_w^2=1+2\delta b_w(1-s)+O(\delta^2(1+s)^2)$ reproduces~\eqref{eq:proj_law} with $o(\delta)$ error. Finally, putting $t_{\mathrm{p}}:=r_{\mathrm{p}}+1/2$ yields $M_{\mathrm{p}}=t_{\mathrm{p}}^2+1/12$, proving evenness $E_{\mathrm{p}}(-1-r_{\mathrm{p}})=E_{\mathrm{p}}(r_{\mathrm{p}})$, values $E_{\mathrm{p}}(\infty)=4/3$, $E_{\mathrm{p}}(0)=E_{\mathrm{p}}(-1/2)=12$, $E_{\mathrm{p}}(-2/3)=E_{\mathrm{p}}(-1/3)=76/3$, and global maxima $12+8\sqrt{3}$ at $t_{\mathrm{p}}^2=(2\sqrt{3}-3)/12$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_projective_transition.pdf}
+\caption{\textbf{(a)} Uniform signed projective transition curve $E_{\mathrm{p}}(r_{\mathrm{p}})$ (\cref{thm:proj_trans}) across $r_{\mathrm{p}}\in\RP^1$, showing global minimum $4/3$, reflection symmetry around $r_{\mathrm{p}}=-1/2$, twin maxima $12+8\sqrt{3}\approx 25.86$, and the interior-node band $r_{\mathrm{p}}\in(-1,-2^{1/3}/(1+2^{1/3}))$. \textbf{(b)} Exact rational half-line optimizers $F_{\mathrm{p}}=L_{\mathrm{p}}/D_{\mathrm{p}}$ and $H_{\mathrm{p}}=-2(\log D_{\mathrm{p}})''$ at $r_{\mathrm{p}}=\infty$, $0$, and $-2/3$ (simple node at $s=1/2$).}
+\label{fig:proj_trans}
+\end{figure}
+
+\section{Coincident cutoff: global multiplier and cubic mass reduction}\label{sec:coinc}
+
+\begin{proof}[Proof of \cref{thm:coinc_uniq}]
+\emph{Step~1 (Variational limit and saturation).} In $s=(x_1-x)/\delta\in[0,T_\delta]$, since $\ImP Q(x_1-\delta s)=S\delta(s-1)+O(\delta^2(1+s^2))$, integrating $\partial_x\cJ(Y)=-(\ImP Q)|Y|^2$ gives the signed first-moment budget
+\[
+\frac{\cJ(g)(x_1)}{S\delta^2} + \frac{|j_0|}{S\delta^2}|Y(T_\delta)|^2 = \int_0^{T_\delta}\!\left(\frac{-\ImP Q(x_1-\delta s)}{S\delta}\right)|Y|^2\,ds.
+\]
+Any sequence with bounded $\delta^{3/2}\|q\|_2$ has $v_{\mathrm{r}}=\delta^2 q(x_1-\delta s)$ weakly precompact in $L^2(0,\infty)$ and $Y\to y$ locally in $C^1$ with real limit $y''=v_{\mathrm{r}}y$, $(y,y')(0)=(a_1,-d_1)$. Fatou's lemma on $[1,\infty)$ bounds $\int_1^\infty(s-1)y^2$ above by $\liminf$ of the positive strip tail plus terminal loss, giving $\int_0^\infty(1-s)y^2\,ds\ge B_{\mathrm{m}}$ and $\liminf\delta^{3/2}C\ge\cC(a_1,d_1;1,B_{\mathrm{m}})$. Conversely, every feasible half-line trial is approximated by real compact prefixes matched to a phased decaying tail matching $(s_0,j_0)$, proving convergence.
+
+Every minimizer saturates $\int_0^\infty(\theta-s)y^2\,ds=B_{\mathrm{m}}$. Indeed, if slack existed, varying $v_{\mathrm{r}}$ on any prefix $[0,R]$ within $\{b\in L^2(0,R):\int_0^R b y^2=0\}$ while adding a small compensating bump to preserve the terminal Wronskian ratio $(y'(R)/y(R))$ forces $v_{\mathrm{r}}=c_R y^2$ on $[0,R]$ (with one constant $c_R=c_0$ independent of $R$ since zeros of $y$ are isolated). Then $y''=c_0 y^3$ has first integral $(y')^2-\frac{1}{2}c_0 y^4=0$, forcing $y(s)=(a_1^{-1}\pm\sqrt{c_0/2}\,s)^{-1}$, whose first moment $\int_0^\infty s y^2\,ds$ diverges---contradiction.
+
+\emph{Step~2 (Global multiplier and terminal first integral).} On the space of bounded-support directions $b$ with $\int b y^2=0$, Wronskian-preserving tail transport produces linear forms $L_{\mathrm{v}}(b)=\int v_{\mathrm{r}}b$ and $D_{\mathrm{v}}(b)=\int w_{\theta}yh+c_{\mathrm{t}}\int_R^\infty w_\theta y^2$ ($w_\theta(s)=\theta-s$, $h''-v_{\mathrm{r}}h=by$, $h(0)=h'(0)=0$, $(h,h')(R)=c_{\mathrm{t}}(y,y')(R)$). Solving $P_{\mathrm{m}}''-v_{\mathrm{r}}P_{\mathrm{m}}=\lambda_{\mathrm{m}}w_\theta y$ backward with $W(y,P_{\mathrm{m}})(R)=-\lambda_{\mathrm{m}}\int_R^\infty w_\theta y^2$ and shifting by a multiple of $y$ constructs the unique smooth $p_{\mathrm{m}}$ with $v_{\mathrm{r}}=yp_{\mathrm{m}}$, $\lambda_{\mathrm{m}}>0$, and $yp_{\mathrm{m}}'-y'p_{\mathrm{m}}=-\lambda_{\mathrm{m}}\int_s^\infty w_\theta y^2$ across all nodes. Differentiating $H_{\mathrm{m}}:=y'p_{\mathrm{m}}'-\frac{1}{2}v_{\mathrm{r}}^2-\frac{1}{2}\lambda_{\mathrm{m}}w_\theta y^2$ gives $H_{\mathrm{m}}'=\frac{1}{2}\lambda_{\mathrm{m}}y^2$, so $H_{\mathrm{m}}(\infty)$ exists; integrating $v_{\mathrm{r}}''=3v_{\mathrm{r}}^2+2\lambda_{\mathrm{m}}w_\theta y^2+2H_{\mathrm{m}}$ against translates of a compactly supported test function of integral $1$ forces $H_{\mathrm{m}}(\infty)=0$, yielding $H_{\mathrm{m}}=-\frac{1}{2}\lambda_{\mathrm{m}}\int_s^\infty y^2$ and $-v_{\mathrm{r}}'(0)=3E_{\mathrm{c}}+2\lambda_{\mathrm{m}}B_{\mathrm{m}}-\lambda_{\mathrm{m}}\int_0^\infty s y^2$.
+
+\emph{Step~3 (Cubic mass-coordinate reduction and Neumann positivity/uniqueness).} For any feasible wave with $a_1=1,d_1=0$, define the strictly increasing coordinate \leavevmode\phantomsection\label{nt:uZ}$u_{\mathrm{m}}:=\int_0^s y^2\,d\sigma\in[0,M_{\mathrm{c}})$ ($M_{\mathrm{c}}:=\int_0^\infty y^2$) and $Z_{\mathrm{c}}(u_{\mathrm{m}}):=y(s)^3$. Then $Z_{\mathrm{c}}(0)=1$, $Z_{\mathrm{c}}'(0)=Z_{\mathrm{c}}(M_{\mathrm{c}})=Z_{\mathrm{c}}'(M_{\mathrm{c}})=0$, $Z_{\mathrm{c}}'=3y'$, $Z_{\mathrm{c}}''=3v_{\mathrm{r}}/y$ off isolated nodes, and
+\begin{equation}\label{eq:mass_red}
+E_{\mathrm{c}} = \frac{1}{9}\int_0^{M_{\mathrm{c}}}(Z_{\mathrm{c}}'')^2\,du_{\mathrm{m}},\qquad
+N_{\mathrm{c}} := \int_0^\infty s y^2\,ds = \int_0^{M_{\mathrm{c}}}(M_{\mathrm{c}}-u_{\mathrm{m}})|Z_{\mathrm{c}}(u_{\mathrm{m}})|^{-2/3}\,du_{\mathrm{m}}.
+\end{equation}
+Conversely, every strictly positive $Z_{\mathrm{c}}$ on $[0,M_{\mathrm{c}})$ with these data and finite $E_{\mathrm{c}},N_{\mathrm{c}}$ inverts via $s(u_{\mathrm{m}})=\int_0^{u_{\mathrm{m}}}Z_{\mathrm{c}}^{-2/3}$ (reaching $\infty$ because $|Z_{\mathrm{c}}|\le (M_{\mathrm{c}}-u_{\mathrm{m}})^{3/2}\|Z_{\mathrm{c}}''\|_2/\sqrt{3}$) to a feasible wave $y=Z_{\mathrm{c}}^{1/3}$. Write $Z_{\mathrm{c}}=P_{\mathrm{cub}}+g_{\mathrm{c}}$ where $P_{\mathrm{cub}}(u_{\mathrm{m}}):=1-3(u_{\mathrm{m}}/M_{\mathrm{c}})^2+2(u_{\mathrm{m}}/M_{\mathrm{c}})^3>0$ is orthogonal to the clamped space $\{g_{\mathrm{c}}:g_{\mathrm{c}}(0)=g_{\mathrm{c}}'(0)=g_{\mathrm{c}}(M_{\mathrm{c}})=g_{\mathrm{c}}'(M_{\mathrm{c}})=0\}$ in the inner product $\langle f_1,f_2\rangle=\int f_1'' f_2''$. The Riesz representer for point evaluation at $b_{\mathrm{p}}\in(0,M_{\mathrm{c}})$ is $M_{\mathrm{c}}^3 G_{\mathrm{cl}}(u_{\mathrm{m}}/M_{\mathrm{c}},b_{\mathrm{p}}/M_{\mathrm{c}})$, where
+\[
+G_{\mathrm{cl}}(t,r) := \frac{1}{6}t^2(1-r)^2\bigl[3r-(1+2r)t\bigr] > 0 \quad (0<t\le r<1),\qquad G_{\mathrm{cl}}(t,r)=G_{\mathrm{cl}}(r,t).
+\]
+Projecting $g_{\mathrm{c}}$ onto the closed cone $C_+:=\{f\ge 0\}$ gives $g_{\mathrm{c}}=b_{\mathrm{c}}-q_{\mathrm{c}}$ with $b_{\mathrm{c}},q_{\mathrm{c}}\in C_+$ and $\langle b_{\mathrm{c}},q_{\mathrm{c}}\rangle=0$ (since $q_{\mathrm{c}}$ pairs nonnegatively with every $G_{\mathrm{cl}}(\cdot,r)\in C_+$, forcing $q_{\mathrm{c}}\ge 0$). Replacing $Z_{\mathrm{c}}$ by $P_{\mathrm{cub}}+b_{\mathrm{c}}+q_{\mathrm{c}}>0$ preserves $E_{\mathrm{c}}$ while strictly increasing $|Z_{\mathrm{c}}|$ on any negative interval, strictly decreasing $N_{\mathrm{c}}$ and contradicting saturation. Thus $y>0$ everywhere.
+
+At $(1,0;1,1/2)$, Step~2 yields $v_{\mathrm{r}}(0)=\sqrt{3E_{\mathrm{c}}}$, $v_{\mathrm{r}}'(0)=-\lambda_{\mathrm{m}}/2$, and $\lambda_{\mathrm{m}}(M_{\mathrm{c}}-1)=3E_{\mathrm{c}}$. Since $W(y,p_{\mathrm{m}})$ starts negative, increases to $s=1$, then decreases to $0$, $p_{\mathrm{m}}/y$ decreases then increases, forcing $p_{\mathrm{m}}(0)>0$ and exactly two simple zeros of $v_{\mathrm{r}}=yp_{\mathrm{m}}$ ($+,-,+$) and a single interior maximum of $y$. Before the first zero, $y\ge 1$ and $p_{\mathrm{m}}''\ge p_{\mathrm{m}}^2$ ($p_{\mathrm{m}}'<0$) yield $\lambda_{\mathrm{m}}^2/4\ge\frac{2}{3}p_{\mathrm{m}}(0)^3$, so $M_{\mathrm{c}}-1=p_{\mathrm{m}}(0)^2/\lambda_{\mathrm{m}}\le\sqrt{3p_{\mathrm{m}}(0)/8}<2$ using the explicit upper test $E_{\mathrm{c}}<12.6$ (\cref{prop:certs}). Normalizing $t=u_{\mathrm{m}}/M_{\mathrm{c}}$, $h_{\mathrm{m}}:=M_{\mathrm{c}}^{-3/2}\in[3^{-3/2},1]$, and $X_{\mathrm{m}}(t):=h_{\mathrm{m}}Z_{\mathrm{c}}(M_{\mathrm{c}}t)$ casts the problem as minimizing $\frac{1}{9}\int_0^1(X_{\mathrm{m}}'')^2$ subject to $I_{\mathrm{m}}(X_{\mathrm{m}})^{-3/2}\ge F_{\mathrm{h}}(h_{\mathrm{m}}):=(1-h_{\mathrm{m}}^{2/3}/2)^{-3/2}$ where $I_{\mathrm{m}}(X_{\mathrm{m}}):=\int_0^1(1-t)X_{\mathrm{m}}^{-2/3}\,dt$. Because $I_{\mathrm{m}}^{-3/2}$ is concave (by scalar convexity of $x^{-2/3}$ after normalization) and $F_{\mathrm{h}}$ is convex on $[3^{-3/2},1]$ ($F_{\mathrm{h}}''$ has the sign of $3h_{\mathrm{m}}^{2/3}-1$), midpoint averaging strictly lowers energy unless two minimizers agree, proving uniqueness.
+
+\emph{Step~4 (Nodal/Robin coincidence positivity and uniqueness).} At $(1,1;1,1/4)$,~\eqref{eq:mass_red} has $Z_{\mathrm{c}}'(0)=-3$. Put $r_{\mathrm{n}}:=M_{\mathrm{n}}^{-1/2}\in(0,2)$, $X_{\mathrm{n}}(t):=r_{\mathrm{n}}^3 Z_{\mathrm{c}}(M_{\mathrm{n}}t)=H_{r_{\mathrm{n}}}(t)+b_{\mathrm{n}}(t)$ with $R_{\mathrm{cub}}(t):=t(1-t)^2$, $H_{r_{\mathrm{n}}}:=r_{\mathrm{n}}^3 P_{\mathrm{cub}}-3r_{\mathrm{n}}R_{\mathrm{cub}}$, $g_{\mathrm{n}}(r_{\mathrm{n}}):=1-r_{\mathrm{n}}^2/4$, and $9E_{\mathrm{n}}=U_{\mathrm{n}}(r_{\mathrm{n}})+\|b_{\mathrm{n}}''\|_2^2$ where $U_{\mathrm{n}}(r):=12r^6-36r^4+36r^2$. The independent sign-free polynomial bounds of \cref{prop:certs} establish $r_{\mathrm{n}}>23/20$ and $E_{\mathrm{n}}<12$ before excluding nodes; then $H_{r_{\mathrm{n}}}(t)=r_{\mathrm{n}}(1-t)^2[r_{\mathrm{n}}^2+(2r_{\mathrm{n}}^2-3)t]>0$ on $[0,1)$, so the clamped cone projection of Step~3 forces $X_{\mathrm{n}}>0$ and $y>0$. Writing $p_{\mathrm{n}0}=p_{\mathrm{m}}(0)$ ($p_{\mathrm{n}0}^2=3E_{\mathrm{n}}$, $k_{\mathrm{n}}=3\lambda_{\mathrm{m}}M_{\mathrm{n}}$), $X_{\mathrm{n}}''''=k_{\mathrm{n}}(1-t)X_{\mathrm{n}}^{-5/3}$ with $X_{\mathrm{n}}''(0)=3p_{\mathrm{n}0}/r_{\mathrm{n}}$ and $X_{\mathrm{n}}'''(0)=-3p_{\mathrm{n}0}/r_{\mathrm{n}}^3-k_{\mathrm{n}}/(4r_{\mathrm{n}})$. For any positive competitor $Y_{\mathrm{n}}$ of parameter $q_{\mathrm{n}}\ge 23/20$, weighted AM--GM and convexity of $g_{\mathrm{n}}(q_{\mathrm{n}})^{-3/2}$ in $q_{\mathrm{n}}^3$ cancel the $k_{\mathrm{n}}$ term in $\langle X_{\mathrm{n}},Y_{\mathrm{n}}-X_{\mathrm{n}}\rangle$ and yield (with $l_{\mathrm{q}}=q_{\mathrm{n}}^2+q_{\mathrm{n}}r_{\mathrm{n}}+r_{\mathrm{n}}^2$)
+\begin{equation}\label{eq:robin_uniq}
+9(E_{Y_{\mathrm{n}}}-E_{\mathrm{n}}) \ge \|(b_{Y_{\mathrm{n}}}-b_{\mathrm{n}})''\|_2^2 + \bigl[12(l_{\mathrm{q}}^2-3l_{\mathrm{q}}+3)-6p_{\mathrm{n}0}(2r_{\mathrm{n}}+q_{\mathrm{n}})/r_{\mathrm{n}}^3\bigr](q_{\mathrm{n}}-r_{\mathrm{n}})^2.
+\end{equation}
+For two minimizers with $q_{\mathrm{n}}\le r_{\mathrm{n}}$, $l_{\mathrm{q}}\ge 3(23/20)^2$ and $|p_{\mathrm{n}0}|<6$ make the bracket strictly positive, forcing $q_{\mathrm{n}}=r_{\mathrm{n}}$ and $b_{Y_{\mathrm{n}}}=b_{\mathrm{n}}$. Strict positivity of $v_{\mathrm{r}}$ and convexity of $y$ follow from $X_{\mathrm{n}}''>0$ proved in \cref{sec:certs}.
+\end{proof}
+
+\section{Exact rational Bernstein certificates and sensitivity}\label{sec:certs}
+
+\begin{proof}[Proof of \cref{prop:certs}]
+Put \leavevmode\phantomsection\label{nt:certpoly}$z_{\mathrm{m}}:=(1-t)^{1/8}$. For any polynomial $C_{\mathrm{p}}(z_{\mathrm{m}})>0$ on $[0,1]$ with $C_{\mathrm{p}}^5=\sum_i f_i z_{\mathrm{m}}^i$ and $f_{\mathrm{d}}(t):=z_{\mathrm{m}}^{-17}C_{\mathrm{p}}^5$, set $S_{\mathrm{c}}:=8\int_0^1 z_{\mathrm{m}}^5 C_{\mathrm{p}}^2\,dz_{\mathrm{m}}$, $Q_{\mathrm{c}}:=\sum_i f_i(\frac{24}{i+7}-\frac{16}{i+15})$, $B_{R}:=\sum_i f_i(\frac{8}{i+7}-\frac{8}{i+15})$, and $D_{\mathrm{c}}:=8^5\int_0^1 z_{\mathrm{m}}^5(\sum_i\frac{f_i z_{\mathrm{m}}^i}{(i+7)(i+15)})^2\,dz_{\mathrm{m}}$. Integrating by parts against the exact clamped fourth-order primitives $z_{\mathrm{m}}^{15}L_i(z_{\mathrm{m}})$ (including the logarithmic exceptions $i=1,9$) shows $D_{\mathrm{c}}$ is the exact squared dual norm of $b\mapsto\int f_{\mathrm{d}}b$ on clamped functions, and by $G_{\mathrm{cl}}\ge 0$ also obeys $\int f_{\mathrm{d}}|b|\le\sqrt{D_{\mathrm{c}}}\|b''\|_2$ even for sign-changing $b$. Weighted AM--GM with weights $(3/5,2/5)$ gives $\int f_{\mathrm{d}}|X|\ge S_{\mathrm{c}}^{5/2}I_{\mathrm{m}}(|X|)^{-3/2}$.
+
+\emph{Nonnodal certificate~\eqref{eq:F0_cert}.} Choosing $r_{\mathrm{m}}=809013901694/10^{12}$, $g_{\mathrm{m}}=1-r_{\mathrm{m}}^2/2$, $T_{\mathrm{m}}=10^{-40}\lfloor\sqrt{10^{80}S_{\mathrm{c}}^5/g_{\mathrm{m}}^3}\rfloor$, $\alpha_{\mathrm{m}}=T_{\mathrm{m}}/(2r_{\mathrm{m}}g_{\mathrm{m}})$, $\beta_{\mathrm{m}}=T_{\mathrm{m}}-\alpha_{\mathrm{m}}r_{\mathrm{m}}^3>0$, convexity of $F_{\mathrm{h}}$ and Cauchy--Schwarz give the exact lower bound $E_{\mathrm{c}}\ge E_-:=\beta_{\mathrm{m}}^2/[9(D_{\mathrm{c}}+(Q_{\mathrm{c}}-\alpha_{\mathrm{m}})^2/12)]$. For the upper bound, take $X_+=z_{\mathrm{m}}^{15}A_{\mathrm{p}}(z_{\mathrm{m}})$ with $A_{\mathrm{p}}(1)=r_{\mathrm{m}}^3$, $A_{\mathrm{p}}'(1)=-15r_{\mathrm{m}}^3$. Whenever $0<C_{\mathrm{p}}<2$ and $1/2<A_{\mathrm{p}}C_{\mathrm{p}}^3<2$ on $[0,1]$, writing $R_{\mathrm{p}}:=A_{\mathrm{p}}C_{\mathrm{p}}^3-1$, $(1+R_{\mathrm{p}})^{-2/3}\le 1-\frac{2}{3}R_{\mathrm{p}}+4R_{\mathrm{p}}^2$ yields $I_{\mathrm{m}}(X_+)\le I_+:=8\int_0^1 z_{\mathrm{m}}^5 C_{\mathrm{p}}^2(1-\frac{2}{3}R_{\mathrm{p}}+4R_{\mathrm{p}}^2)\,dz_{\mathrm{m}}$ and $E_{\mathrm{c}}\le E_+:=\frac{1}{9\cdot 512}\int_0^1 z_{\mathrm{m}}^5(\sum_i(i+15)(i+7)A_i z_{\mathrm{m}}^i)^2\,dz_{\mathrm{m}}$.
+
+Evaluating the degree-$88$ integer rows of \texttt{data/\allowbreak mass\_\allowbreak seed.csv} (scaled by $10^{-36}$, independently constructed via Chebyshev--Lobatto collocation in \texttt{code/\allowbreak certify\_\allowbreak coincidence.py} and verified in exact \texttt{flint.fmpq\_poly} arithmetic by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) certifies exact endpoint sums, Bernstein bounds $C_{\mathrm{p}}\in[0.4035,1.2361]\subset(0,2)$ and $A_{\mathrm{p}}C_{\mathrm{p}}^3\in(1/2,2)$ on all four quarters of $[0,1]$, strict feasibility $g_{\mathrm{m}}-I_+ = 1.000\times 10^{-25}>0$, and
+\[
+12.5894547036491246 = E_- \le E_{\mathrm{c}} \le E_+ = 12.5894547036491271 \qquad (E_+-E_- = 2.511\times 10^{-15}),
+\]
+yielding~\eqref{eq:F0_cert}, $|h_{\mathrm{m}}-r_{\mathrm{m}}^3|\le\sqrt{3(E_+-E_-)/4}$, $M_{\mathrm{c}}\in(1.52787564,1.52787581)$, and $\lambda_{\mathrm{m}}\in(71.547821,71.547845)$.
+
+\emph{Nodal/Robin certificate~\eqref{eq:Cn_cert} and global $X_{\mathrm{n}}''>0$.} For arbitrary $K_{\mathrm{b}}>0$ and any (possibly nodal) competitor, completing the square gives
+\[
+9E_{\mathrm{n}} \ge U_{\mathrm{n}}(r) + 2K_{\mathrm{b}}\bigl[S_{\mathrm{c}}^{5/2}g_{\mathrm{n}}(r)^{-3/2} - J_{\mathrm{r}}(r)\bigr] - K_{\mathrm{b}}^2 D_{\mathrm{c}},
+\]
+where $J_{\mathrm{r}}(r)=r^3(Q_{\mathrm{c}}-3B_R)+3r(1-r^2)B_R$ on $[0,1]$ and $r^3 Q_{\mathrm{c}}-3rB_R$ on $[1,2)$. On $[0,1]$, inserting $C_{\mathrm{p}}$ from \texttt{mass\_\allowbreak seed.csv}, $K_{\mathrm{b}}=170$, and the cubic Taylor lower bound for $(1-r^2/4)^{-3/2}$ yields a degree-$6$ polynomial whose Bernstein coefficients all exceed $38.11>38$. On $[1,2)$, evaluating \texttt{data/\allowbreak robin\_\allowbreak seed.csv} (degree $88$, scaled by $10^{-42}$) at $r_0=1.31432660720554$ and $K_{\mathrm{b}}=82.83606497327927$ certifies $A_{\mathrm{p}}(1)=r_0^3$, $A_{\mathrm{p}}'(1)=24r_0-15r_0^3$, half-interval Bernstein positivity, $g_{\mathrm{n}}(r_0)-I_+=1.000\times 10^{-34}>0$, and $E_+=3.3758400127092776311$ ($9E_+<30.39<38$, excluding $r\le 1$). Lowering $g_{\mathrm{n}}(r)^{-3/2}$ by its degree-$7$ Taylor polynomial in $x_{\mathrm{t}}:=(r^2-r_0^2)/(4g_{\mathrm{n}}(r_0))$ gives a degree-$14$ polynomial $L_{\mathrm{r}}(r)$ whose exact quotient $[L_{\mathrm{r}}(r)-L_{\mathrm{r}}(r_0)-L_{\mathrm{r}}'(r_0)(r-r_0)]/(r-r_0)^2$, shifted to $r=1+t$, has all $13$ Bernstein coefficients exceeding $136.38>136$. Completing the square yields $E_-=3.3758400127092775476$ ($E_+-E_-=8.351\times 10^{-17}$), proving~\eqref{eq:Cn_cert} and $|r_{\mathrm{n}}-r_0|<2.37\times 10^{-9}$ (hence $r_{\mathrm{n}}>23/20$ independently of \cref{thm:coinc_uniq}).
+
+Finally, invoking \cref{thm:coinc_uniq} with $Y_{\mathrm{n}}=X_+$ in~\eqref{eq:robin_uniq} bounds $\|(X_+-X_{\mathrm{n}})''\|_2^2<9.38\times 10^{-16}<10^{-12}$. Evaluating the rational slope polynomial
+\[
+U_{\mathrm{sl}}(z_{\mathrm{m}}) := -\frac{1}{8}\sum_i (i+15)A_i z_{\mathrm{m}}^{i+7}
+\]
+across the four $t$-intervals $[1-z_{\mathrm{m}}^8,1-(z_{\mathrm{m}}-10^{-4})^8]$ at $z_{\mathrm{m}}=0.92,0.91,0.90,0.89$ (each length $>3\times 10^{-4}$, average error $<10^{-4}$) places the four exact averages of $X_{\mathrm{n}}''$ inside $(0.96,0.98)$, $(0.86,0.88)$, $(0.86,0.88)$, and $(0.95,0.97)$. Because $X_{\mathrm{n}}''''=k_{\mathrm{n}}(1-t)X_{\mathrm{n}}^{-5/3}>0$, $X_{\mathrm{n}}''$ is strictly convex; extending the outer downward and upward secants proves $X_{\mathrm{n}}''(t)\ge 0.62>0$ for all $t\in[0,1)$ (\cref{fig:robin_cert}(b)), hence $v_{\mathrm{r}}=r_{\mathrm{n}}y X_{\mathrm{n}}''/3>0$ and $y$ is strictly decreasing and strictly convex.
+\end{proof}
+
+\begin{corollary}[Mass-coordinate brackets and quartic node sensitivity]\label{cor:coinc_cor}
+\leavevmode
+\begin{enumerate}
+\item For the nonnodal optimizer of \cref{thm:coinc_uniq}, exact evaluation of $U_{\mathrm{sl}}(z_{\mathrm{m}})$ with $\|(X_+-X_{\mathrm{m}})''\|_2\le 1.503\times 10^{-7}$ certifies that the two zeros of $v_{\mathrm{r}}$ and the unique peak of $y$ satisfy $0.97707<z_{\mathrm{first}}<0.97712$, $0.82324<z_{\mathrm{second}}<0.82330$, and $0.933549<z_{\max}<0.933550$ in $z_{\mathrm{m}}=(1-u_{\mathrm{m}}/M_{\mathrm{c}})^{1/8}$ (numerically $s\simeq 0.2383,0.9642$ and peak $s\simeq 0.5085,y\simeq 1.2282$; \cref{fig:mass_cert}(a)).
+\item In the compact Kerr regime of \cref{thm:coinc_uniq} with $g_x(x_*)\neq 0$ and $e_{\mathrm{r}}:=g(x_*)/g_x(x_*)$, if $\ReP e_{\mathrm{r}}/\delta\to b_0$ and $\ImP e_{\mathrm{r}}/(S\delta^4)\to b_1$, then $\delta^{3/2}C\to\cC(1+b_0,1;1,\frac{1}{4}+\frac{2}{3}b_0+\frac{1}{2}b_0^2-b_1)$. If instead $h_{\mathrm{q}}:=(|\ImP e_{\mathrm{r}}|/S)^{1/4}\to 0$ with $\delta/h_{\mathrm{q}}\to 0$ and $\ReP e_{\mathrm{r}}=o(h_{\mathrm{q}})$, then $\ImP e_{\mathrm{r}}>0$ gives $h_{\mathrm{q}}^{3/2}C\to\cC(0,1;0,-1)$ (whose minimizer is unique, strictly negative with a single minimum, and potential changing sign once from $-$ to $+$) with $x_c=x_*-\sqrt{2}\,h_{\mathrm{q}}+o(h_{\mathrm{q}})$, while $\ImP e_{\mathrm{r}}<0$ forces $\delta^{3/2}C\to+\infty$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) checks the four rational slope differences $U_{\mathrm{sl}}(c)-U_{\mathrm{sl}}(b)$ at $b=j/10^5$ ($j=97712$, $97708$, $82330$, $82325$; $c=b-10^{-5}$), verifying signs $+,-,-,+$ exceeding $\|(X_+-X_{\mathrm{m}})''\|_2\sqrt{b^8-c^8}$, and $U_{\mathrm{sl}}(0.933550)>1.51\times 10^{-7}$, $U_{\mathrm{sl}}(0.933549)<-1.51\times 10^{-7}$. Part~(2) rescales $g$ by $l g_x(x_*)$ ($l=\delta$ or $h_{\mathrm{q}}$) so $u=(x-x_*)/l$ gives normalized current $-\ImP e_{\mathrm{r}}/(Sl^4)+\int_0^u t|e_{\mathrm{r}}/l+t|^2\,dt+O(l)$, invoking \cref{thm:coinc_uniq}; uniqueness for $\cC(0,1;0,-1)$ follows from mass coordinates with $Z_{\mathrm{c}}(0)=0$, $Z_{\mathrm{c}}'(0)=3$ (positive cubic $3r_{\mathrm{n}}R_{\mathrm{cub}}$ and convex constraint $I_{\mathrm{m}}^{-3/2}\ge r_{\mathrm{n}}^{-3}$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_coincidence_nonnodal_cert.pdf}
+\caption{\textbf{(a)} Certified unique positive wave $y(s)$ (single peak $\simeq 1.228$) and potential $v_{\mathrm{r}}(s)/4$ (exact $+,-,+$ sign changes) at nonnodal coincidence (\cref{thm:coinc_uniq,prop:certs}). \textbf{(b)} Chebyshev collocation convergence ($n=16,\dots,88$) compared against the exact \texttt{flint.fmpq\_poly} rational enclosure half-widths of \cref{prop:certs}.}
+\label{fig:mass_cert}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_coincidence_robin_cert.pdf}
+\caption{\textbf{(a)} Certified unique nodal/Robin coincident optimizer (\cref{thm:coinc_uniq,prop:certs}): strictly decreasing convex wave $y(s)>0$ and strictly positive potential $v_{\mathrm{r}}(s)>0$ throughout $[0,\infty)$. \textbf{(b)} Strictly convex curvature $X_{\mathrm{n}}''(t)$ ($X_{\mathrm{n}}''''>0$) with the four exact $\Q$-certified interval averages and global secant floor $X_{\mathrm{n}}''(t)\ge 0.62>0$.}
+\label{fig:robin_cert}
+\end{figure}
+
+\section{Independent verification and confrontation with GW250114}\label{sec:gw250114}
+
+All Schwarzschild/Kerr scattering solves (including the two zero-layer Kerr inversions $67.901\,M_\odot$, $a=0.67825$ and $67.540\,M_\odot$, $a=0.68507$), exact \texttt{flint.\allowbreak fmpq\_\allowbreak poly} rational certificates, and figures are produced by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (outputs in \texttt{code/\allowbreak verification\_\allowbreak summary.json}, Chebyshev seeds in \texttt{code/\allowbreak certify\_\allowbreak coincidence.py}); the four quartic-sensitivity entries (\texttt{bound\_\allowbreak at\_\allowbreak 1e4} in \cref{fig:gw_sens}(b)) are stored in \texttt{data/\allowbreak gw250114\_\allowbreak summary.json}. We confront the Schwarzschild and Kerr laws against the primary published ringdown spectroscopy of the gravitational-wave event GW250114 (\leavevmode\phantomsection\label{nt:GW25}GWTC-5.0 UID \texttt{GW250114\_082203-v2}~\cite{GWOSC}, abbreviated [O], GPS $1420878141.2$, default source mass $62.9^{+1.0}_{-1.1}\,M_\odot$, redshift $0.09^{+0.02}_{-0.01}$, central product $M_z=68.561\,M_\odot$):
+\begin{itemize}
+\item LVK black hole spectroscopy~\cite[p.~5]{LVK25} (abbreviated [G], and [G,O] when paired with the GWOSC mass/redshift): $f_{220}=251.7^{+5.1}_{-5.0}\,\mathrm{Hz}$, $\tau_{220}=4.09^{+0.42}_{-0.38}\,\mathrm{ms}$, $f_{440}=503^{+130}_{-185}\,\mathrm{Hz}$, $\tau_{440}=4.7^{+2.1}_{-2.7}\,\mathrm{ms}$ (with fractional GR deviations $\delta\hat f_{220}=0.02^{+0.02}_{-0.02}$, $\delta\hat\tau_{220}=-0.01^{+0.10}_{-0.09}$).
+\item RingCWB analysis~\cite[Table~I]{KKR26} (abbreviated [K]): $M_z=68.2^{+3.9}_{-3.7}\,M_\odot$, $a_f=0.68^{+0.07}_{-0.09}$, $f_{220}=249.0^{+5.4}_{-5.7}\,\mathrm{Hz}$, $\tau_{220}=4.1^{+0.4}_{-0.3}\,\mathrm{ms}$, and relative overtone amplitude $\epsilon_{221}=0.75\pm 0.11$ (not a complex frequency).
+\end{itemize}
+Using the adopted conversion $M_z\omega=(M_z/M_\odot)(4.92549095\times 10^{-6}\,\mathrm{s})(2\pi f-i/\tau)$ and fixed layer width $w=4$ in mass units:
+
+\begin{table}[t]
+\centering
+\caption{Independent high-precision verification of Schwarzschild axial QNMs, GW250114 single/joint placement costs at $L=90$ ($w=4$), and Kerr spin $-2$ cutoffs ($a=0.68$ unless fitted).}
+\label{tab:gw250114}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model / input & $M\omega$ & Scattering check & Cost / cutoff & Sensitivity / regime \\
+\midrule
+Schw.\ $\ell=2$, $n=0$ & $0.37367-0.08896i$ & $|B/A|=8.3\times 10^{-13}$ & $Q_{40}(\omega_0+0.01)$ & $\Delta_{32\text{--}64}=1.4\times 10^{-11}$ \\
+Schw.\ $\ell=2$, $n=1$ & $0.34671-0.27391i$ & $|B/A|=1.7\times 10^{-12}$ & $Q_{40}(\omega_1+0.01)$ & $\Delta_{32\text{--}64}=4.8\times 10^{-11}$ \\
+Schw.\ $\ell=2$, $n=2$ & $0.30105-0.47828i$ & $|B/A|=2.2\times 10^{-12}$ & $Q_{40}(\omega_2+0.01)$ & $\Delta_{32\text{--}64}=6.1\times 10^{-9}$ \\
+\midrule
+Schw.\ [G,O] 220 & $0.53406-0.08257i$ & $|B/A|=9.3663$ & $Q_{90}=3.26\times 10^{-6}$ & $[5.3\times 10^{-7},1.6\times 10^{-5}]$ \\
+Schw.\ [G,O] 440 & $1.06727-0.07185i$ & $|B/A|=43.410$ & $Q_{90}=2.11\times 10^{-4}$ & $\Delta_{32\text{--}64}=3.9\times 10^{-7}$ \\
+Schw.\ joint 220+440 & both ($\ell=2,4$) & common profile & $Q_{90}=2.423\times 10^{-4}$ & $74\times$ single 220 \\
+Schw.\ [K] 220 & $0.52555-0.08193i$ & $|B/A|=8.0438$ & $Q_{90}=3.48\times 10^{-6}$ & $[5.8\times 10^{-7},1.9\times 10^{-5}]$ \\
+\midrule
+Kerr [K] ($a=0.68$) & $0.52555-0.08193i$ & $\Delta_{56\text{--}72}=4.5\times 10^{-16}$ & $D_*=3.872,D_c=5.826$ & $j_*=-0.0262$ (cross.) \\
+Kerr [G,O] ($a=0.68$) & $0.53406-0.08257i$ & $\Delta_{56\text{--}72}=8.0\times 10^{-16}$ & $D_*=D_c=3.759$ & $j_*=+0.0044$ (turn) \\
+Kerr coinc.\ ($68.83\,M_\odot$) & $0.53041-0.08269i$ & $j_*/S=4.8\times 10^{-11}$ & $D_*=3.812,W_*=0.0169$ & in $[64.5,72.1]\,M_\odot$ \\
+Kerr nodal ($66.77\,M_\odot$) & $a=0.689269$ & $|1+\frac{Bh}{Af}|=1.0\times 10^{-7}$ & $D_*=4.231,W_*=0.0150$ & in marginal box \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_gw250114_schwarzschild.pdf}
+\caption{\textbf{(a)} Nonrotating Schwarzschild placement costs $Q_L$ for GW250114 [G,O] 220, [K] 220, [G,O] 440, and joint 220+440 (\cref{thm:schw_joint}), with the 8-corner marginal box range at $L=90$. \textbf{(b)} Common real potential $q(s)$ placing both [G,O] 220 and 440 simultaneously at $L=90$ ($\|q\|_2=2.423\times 10^{-4}$).}
+\label{fig:gw_schw}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_gw250114_coincidence_sensitivity.pdf}
+\caption{\textbf{(a)} Reversal of the nodal-to-nonnodal canonical cost order between ordinary current crossings ($2\sqrt{3}$ vs.\ $2/\sqrt{3}$, ratio $3\times$) and coincident cutoffs ($C_{\mathrm{n}}\simeq 1.837$ vs.\ $\cF(0)\simeq 3.548$, ratio $0.518\times$; \cref{prop:certs}). \textbf{(b)} Quartic sensitivity bound~\eqref{eq:res_sens} ($\propto d_b\delta^{-4}$, \cref{cor:coinc_cor}) at the GW250114 nodal-turn fit, demonstrating why fixed-precision scattering fits cannot resolve a coincident node at small $\delta$.}
+\label{fig:gw_sens}
+\end{figure}
+
+Key numerical findings (\cref{tab:gw250114}, \cref{fig:schw_echo,fig:gw_schw,fig:kerr_flux,fig:gw_sens}):
+\begin{enumerate}
+\item \emph{Schwarzschild benchmarks and GW250114 nonrotating comparison.} Independent degree-$32$ and degree-$64$ complex-ray Chebyshev--Lobatto solves confirm the axial $\ell=2$ QNMs ($|B/A|\le 2.24\times 10^{-12}$), the \cref{cor:transport_res} outgoing resolvent gains ($31.3254$, $372.942$, and $4440.02$ at $L=30,45,60$), the \cref{thm:echo_pair} close-pair coalescence ratios ($105.52$ and $196.23$ at $L=90,180$, dropping to $17.42$ and $17.70$ at $\xi=\pi$), and the joint [G,O] 220+440 cost $Q_{90}=2.423048551224\times 10^{-4}$ ($74\times$ larger than single-mode 220). Varying the marginal endpoints spans more than an order of magnitude even for single-mode 220.
+\item \emph{Kerr flux-exclusion regimes and degeneracy.} Across the $16$ marginal-box corners of [K] $(M_z,a_f,f_{220},\tau_{220})$, exactly $9/16$ exhibit $j_*>0$ (turn-limited, \cref{thm:sign_change}) while $7/16$ exhibit $j_*<0$ (current-crossing limited, \cref{thm:proj_trans}); moreover, unperturbed zero-layer Kerr solutions ($B/A=0$) exist cleanly inside both [K] ($67.901\,M_\odot,a=0.67825$) and [G] ($67.540\,M_\odot,a=0.68507$) marginal intervals.
+\item \emph{Quartic conditioning at coincidence.} Perturbing the exterior scattering ratio by $\varepsilon$ ($|\varepsilon|=d_b$) around an imposed nodal turn $b_*=-f(x_*)/h(x_*)$ ($G=f+b_* h$, $G_{\mathrm{p}}=G+\varepsilon h$, $W(G,h)=2ik$) changes $G_x/G$ identically by $2ik\varepsilon/[G(G+\varepsilon h)]$. For $d_b|h|<|G|$ at $x_1=x_*+\delta$, the resulting shift in the scaled budget $\ImP(G_x/G)/(S\delta^2)$ obeys
+\begin{equation}\label{eq:res_sens}
+\left|\frac{\ImP(G_{\mathrm{p},x}/G_{\mathrm{p}}-G_x/G)}{S\delta^2}\right| \le \frac{d_b\,|2ik|}{S\delta^2|G|(|G|-d_b|h|)} = \frac{d_b\,|2ik|}{S|G_x(x_*)|^2\,\delta^4}\bigl[1+O(\delta+d_b/\delta)\bigr],
+\end{equation}
+and along the worst-case phase $\arg(2ik\varepsilon/G^2)=\pm\pi/2$ the leading amplitude $\frac{d_b|2ik|}{S|G_x(x_*)|^2\delta^4}[1+O(\delta+d_b/\delta)]$ is attained directly, matching \cref{cor:coinc_cor} (\cref{fig:gw_sens}(b)). Thus along adverse phases even a $10^{-26}$ scattering discrepancy shifts the scaled budget by more than the full limiting value $B_{\mathrm{m}}=1/4$ at $\delta=10^{-6}$ (and the upper bound no longer excludes order-unity distortion).
+\end{enumerate}
+
+\emph{Astrophysical caveat.} The published GW250114 summaries are fully consistent with an unperturbed spinning Kerr remnant; our numerical comparisons quantify mathematical model sensitivities and conditioning only, and imply no detection of a near-horizon potential, exotic compact object, echo layer, or departure from general relativity.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Exact evaluation of the exit constant $\cBex$.} \Cref{thm:sign_change} proves $1/12\le\cBex\le 8/9$; determining whether $\cBex$ admits a closed-form evaluation or unique optimizer remains open.
+\item \emph{Endpoint asymptotics and finite-distance correction at coincidence.} Proving the exact $(1-t)^{15/8}$ endpoint asymptotic of the normalized mass shapes $X_{\mathrm{m}},X_{\mathrm{n}}$ without a power-law ansatz, and deriving the $O(\delta)$ finite-distance correction to $\cF(0)\delta^{-3/2}$ and $C_{\mathrm{n}}\delta^{-3/2}$, remain open.
+\item \emph{Covariant metric realizations and time-domain excitation.} Mapping optimal real radial potentials in~\eqref{eq:rw_op} or~\eqref{eq:teuk_op} to covariant stress-energy or modified-gravity metric deformations, and bounding time-domain ringdown excitation amplitudes of placed poles, remain open.
+\end{enumerate}
+
+\clearpage
+\section*{Code and data availability}
+The verification and eight-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), the Chebyshev collocation certificate generator (\texttt{code/\allowbreak certify\_\allowbreak coincidence.py}), the exact integer rational certificate tables (\texttt{data/\allowbreak mass\_\allowbreak seed.csv}, \texttt{data/\allowbreak robin\_\allowbreak seed.csv}), the primary GW250114 data and stored reference summary (\texttt{data/\allowbreak gw250114\_\allowbreak summary.json}), and machine-readable outputs (\texttt{code/\allowbreak verification\_\allowbreak summary.json}) are available online at \url{https://github.com/yspennstate/kerr-resonance-placement}. A description of the Math Brain method is available online at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the mathematical proofs and checked the arXiv bibliography. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25 December 2026) downloaded the primary GW250114 source PDFs~\cite{LVK25,KKR26}, independently generated and verified the exact \texttt{flint.\allowbreak fmpq\_\allowbreak poly} rational Bernstein certificates (\texttt{data/\allowbreak mass\_\allowbreak seed.csv}, \texttt{data/\allowbreak robin\_\allowbreak seed.csv}), implemented and ran the Schwarzschild/Kerr verification and eight-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), live-verified all $16$ arXiv citations, and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 25 December 2026) reviewed the mathematical arguments, the style, and the figures. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AD26} V.~Arrigoni and G.~Dusson, Computing resonances of perturbed Schr\"odinger equations: Application to Reissner-Norsdtr\"om-de Sitter black holes, arXiv:2606.18770v1 (2026).
+
+\bibitem{CCF24} P.~A.~Cano, L.~Capuano, N.~Franchini, S.~Maenaut, and S.~H.~V\"olkel, Parametrized quasi-normal mode framework for modified Teukolsky equations, arXiv:2407.15947v3 (2024).
+
+\bibitem{CDMB22} M.~H.-Y.~Cheung, K.~Destounis, R.~Panosso~Macedo, E.~Berti, and V.~Cardoso, Destabilizing the Fundamental Mode of Black Holes: The Elephant and the Flea, arXiv:2111.05415v2 (2022).
+
+\bibitem{DVK26a} C.~De~Simone, S.~H.~V\"olkel, K.~D.~Kokkotas, and S.~Capozziello, Parametrized beyond-Teukolsky framework in the time domain, arXiv:2607.25311v2 (2026).
+
+\bibitem{DVK26b} C.~De~Simone, S.~H.~V\"olkel, K.~D.~Kokkotas, S.~Capozziello, and A.~Zengino\u{g}lu, Near-horizon instabilities in parametrized beyond-Teukolsky equations, arXiv:2612.28840v1 (2026).
+
+\bibitem{GWOSC} Gravitational Wave Open Science Center, \emph{GW250114\_082203 Detail Page}, GWTC-5.0 event UID \texttt{GW250114\_082203-v2}, \url{https://gwosc.org/eventapi/html/GWTC-5.0/GW250114_082203/v2/}, accessed 24 December 2026.
+
+\bibitem{JPM21} J.~L.~Jaramillo, R.~Panosso~Macedo, and L.~Al~Sheikh, Pseudospectrum and black hole quasi-normal mode (in)stability, arXiv:2004.06434v4 (2021).
+
+\bibitem{KKV18} I.~M.~Karabash, H.~Koch, and I.~V.~Verbytskyi, Pareto optimization of resonances and minimum-time control, arXiv:1808.09186v2 (2018).
+
+\bibitem{KKR26} A.~Kumar, P.~Dutta~Roy, and S.~Klimenko, Ringdown analysis of GW250114 with RingCWB, arXiv:2610.09503v1 (2026).
+
+\bibitem{LWL25} A.~Laeuger, C.~Weller, D.~Li, and Y.~Chen, The ringdown of a black hole surrounded by a thin shell of matter, arXiv:2506.00367v3 (2025).
+
+\bibitem{LVK25} The LIGO Scientific Collaboration, the Virgo Collaboration, and the KAGRA Collaboration, Black Hole Spectroscopy and Tests of General Relativity with GW250114, arXiv:2509.08099v1 (2025).
+
+\bibitem{MMY26} S.-J.~Ma, Z.-F.~Mai, and R.-Q.~Yang, Near-Horizon Deformation of Metric and the Black Hole Instability, arXiv:2606.02066v2 (2026).
+
+\bibitem{OD26} M.~Ould~El~Hadj and S.~R.~Dolan, Exceptional points of the Schwarzschild spectrum under local potential perturbation: The Princess and the Pea, arXiv:2608.16283v1 (2026).
+
+\bibitem{Stu26} T.~Stucker, Semiclassical estimates near threshold energies and resonance counting on Schwarzschild black holes, arXiv:2607.15145v1 (2026).
+
+\bibitem{WZJ26} L.-B.~Wu, Y.-S.~Zhou, M.-F.~Ji, X.-Y.~Liu, L.~Xie, and L.-M.~Cao, The structured pseudospectrum of Schwarzschild black hole, arXiv:2611.00853v1 (2026).
+
+\bibitem{YMY24} Y.~Yang, Z.-F.~Mai, R.-Q.~Yang, L.~Shao, and E.~Berti, Spectral instability of black holes: relating the frequency domain to the time domain, arXiv:2407.20131v1 (2024).
+
+\bibitem{ZGC26} H.~Zhang, Z.-K.~Guo, and R.-G.~Cai, The pseudospectrum for gravitational perturbations in Kerr spacetimes, arXiv:2610.06954v1 (2026).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.13\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$M$, $\omega$, $a_j$, $b_j$, $b$, $\ell$, $\lambda_\ell$, $z_{\mathrm{r}}$ & Black hole mass ($M=1$), complex frequency $a_j-ib_j$, damping rate $-\ImP\omega$, angular index, $\ell(\ell+1)$, and Schwarzschild redshift $1-2/r$ & \cref{sec:scope} & (\ref*{eq:rw_op}), \hyperref[eq:rw_op]{p.~\pageref*{eq:rw_op}} \\[8pt]
+$P_\ell(\omega)$, $V_\ell$, $q$, $w$, $L$, $D$, $x_0,x_1$ & Axial Regge--Wheeler operator and potential, real layer potential on $[0,w]$, tortoise depth $L$, outer depth $D=L-w$, and edges $-L,-D$ & \cref{sec:scope} & (\ref*{eq:rw_op}), \hyperref[eq:rw_op]{p.~\pageref*{eq:rw_op}} \\[8pt]
+$a$, $s$, $m$, $r_\pm$, $d_{\mathrm{h}}$, $H_{\mathrm{K}}$, $\Delta$, $\Omega$, $\kappa$, $x$ & Kerr dimensionless spin ($0\le a\le 3/4$), spin weight $-2$, azimuthal index $2$, horizon radii, $r_+-r_-$, $r^2+a^2$, $H_{\mathrm{K}}-2r$, horizon frequency, surface gravity, and tortoise coordinate & \cref{sec:scope} & Def., \hyperref[nt:xKerr]{p.~\pageref*{nt:xKerr}} \\[8pt]
+$R$, $U$, $K_{\mathrm{K}}$, $E$, $\Lambda$, $v$, $W_0$, $G_{\mathrm{K}}$, $Q$ & Spin $-2$ Teukolsky radial field, canonical field $\sqrt{H_{\mathrm{K}}}\Delta^{-1}R$, frequency polynomial, angular separation constant, $\Lambda$, local coupling, weight $\Delta/H_{\mathrm{K}}^2$, gauge term, and canonical potential & \cref{sec:scope} & (\ref*{eq:kerr_canon}), \hyperref[nt:W0qK]{p.~\pageref*{nt:W0qK}} \\[8pt]
+$k$, $u_{\mathrm{K}}$, $\eta$ & Horizon wave number $\omega-m\Omega-is\kappa=u_{\mathrm{K}}+i\eta$, shifted real frequency, and spin-shifted damping margin $2\kappa-b$ & \cref{sec:scope} & (\ref*{eq:kerr_dom}), \hyperref[eq:kerr_dom]{p.~\pageref*{eq:kerr_dom}} \\[8pt]
+$W(u,v)$, $f$, $h$, $g$, $A$, $B$ & Tortoise Wronskian $uv_x-u_xv$, horizon waves, outgoing infinity wave $g=Af+Bh$, and scattering coefficients & \cref{sec:main_thms} & Def., \hyperref[nt:fghAB]{p.~\pageref*{nt:fghAB}} \\[8pt]
+$\cE_\ell$, $\cB_L(q)$, $G_\infty$, $t_j$, $T$, $Q_L$, $\epsilon_L$, $p_j$ & Static-slice wave energy norm, perturbation norm, limiting real Gram matrix, scaled target determinant, Taylor data vector, asymptotic $L^2$ cost, depth error, and unperturbed zero order of $B_j$ & \cref{sec:main_thms} & Thm.~\ref*{thm:schw_joint}, \hyperref[nt:BLq]{p.~\pageref*{nt:BLq}} \\[8pt]
+$\xi$, $c(\nu)$, $G_*$, $T_\xi$ & Scaled close-pair offset $L\Delta\omega$, scattering factor $2i\nu B/A$, multiplicity-two Gram matrix, and divided-difference data vector & \cref{sec:main_thms} & Thm.~\ref*{thm:echo_pair}, \hyperref[eq:echo_law]{p.~\pageref*{eq:echo_law}} \\[8pt]
+$\cJ(Y)$, $c_p$, $z_{\mathrm{p}}$, $G_v$, $W_\infty$ & Radial current $\ImP(\overline{Y}Y_x)$, leading Taylor coefficient of $B/A$ at old pole, rescaled pole coordinate, local Gram matrix, and asymptotic weight & \cref{sec:main_thms} & Thm.~\ref*{thm:kerr_flux}, \hyperref[nt:Jcur]{p.~\pageref*{nt:Jcur}} \\[8pt]
+$N_{\mathrm{K}}$, $t_{\mathrm{r},*}$, $x_*$, $D_*$, $D_c$, $S$, $W_*$, $j_*$, $C_q$, $C_v$ & Sign polynomial $H_{\mathrm{K}}^2\ImP Q$, positive radial root, turn coordinate and depth, reachability cutoff, slope $-\partial_x\ImP Q(x_*)$, $W_0(r(x_*))$, $\ImP(g_x/g)(x_*)$, and minimum canonical/local costs & \cref{sec:main_thms} & (\ref*{eq:Dc_def}), \hyperref[nt:CqCv]{p.~\pageref*{nt:CqCv}} \\[8pt]
+$\delta$, $l_{\mathrm{d}}$, $\lambda_{\mathrm{d}}$, $\rho_{\mathrm{d}}$, $\cA$, $\cBex$ & Remaining strip width $D_c-D$, $\log(1/\delta)$, $l_{\mathrm{d}}+\log l_{\mathrm{d}}$, $\lambda_{\mathrm{d}}/\delta$, and universal entrance and exit variational constants & \cref{sec:main_thms} & Thm.~\ref*{thm:sign_change}, \hyperref[nt:ABex]{p.~\pageref*{nt:ABex}} \\[8pt]
+$x_c$, $V_c$, $r_{\mathrm{p}}$, $a_0,d_0$, $M_{\mathrm{p}},I_{\mathrm{p}},n_{\mathrm{p}}$, $F_{\mathrm{p}},H_{\mathrm{p}},E_{\mathrm{p}}$, $P_f,\alpha_c,b_w$ & Current-crossing point, $\ImP Q(x_c)$, projective ratio, unit-circle data, mass/moment parameters, exact rational optimizer, sharp squared cost, $2n_{\mathrm{p}}/M_{\mathrm{p}}$, and first-order slope coefficients & \cref{sec:main_thms} & Thm.~\ref*{thm:proj_trans}, \hyperref[eq:E_proj]{p.~\pageref*{eq:E_proj}} \\[8pt]
+$\cC$, $\cF(\xi)$, $C_{\mathrm{n}}$, $v_{\mathrm{r}}$, $p_{\mathrm{m}}$, $\lambda_{\mathrm{m}}$, $y$ & Signed first-moment minimum cost, nonnodal and nodal coincident constants, scaled real potential, global adjoint multiplier, Lagrange multiplier, and real half-line wave & \cref{sec:main_thms} & (\ref*{eq:coinc_var}), \hyperref[nt:Cab]{p.~\pageref*{nt:Cab}} \\[8pt]
+$F,H,P_{\mathrm{s}},K,D_q$ & Translated Schwarzschild basis waves, Volterra kernel, and scaled transfer determinant & \cref{sec:schw_norm} & (\ref*{eq:transfer}), \hyperref[nt:Ksu]{p.~\pageref*{nt:Ksu}} \\[8pt]
+$J$, $G_L$, $\rho_L$, $\beta_L$, $C_0$, $h_0$, $E_0$, $U_L$, $l_L$ & Linear transfer operator $Jq=\int_0^w k_{\mathrm{s}}q$, finite-depth Gram matrix, linear cost, inverse Gram norm, Volterra constants, and energy-norm equivalence factors & \cref{sec:schw_proofs} & Thm.~\ref*{thm:schw_joint}, \hyperref[nt:GLb]{p.~\pageref*{nt:GLb}} \\[8pt]
+$\cR_{0,L}$ & Moving-window outgoing cutoff resolvent on the layer & \cref{sec:schw_proofs} & Cor.~\ref*{cor:transport_res}, \hyperref[nt:RL]{p.~\pageref*{nt:RL}} \\[8pt]
+$y_\theta$, $c_{\mathrm{a}}$, $J_\infty$ & Angular cosine $\cos\theta$, spin-frequency product $a\omega$, and Kerr outgoing asymptotic logarithmic derivative & \cref{sec:kerr_setup} & Def., \hyperref[nt:kerrang]{p.~\pageref*{nt:kerrang}} \\[8pt]
+$t_{\mathrm{s}}$, $V_{\mathrm{im}}$, $R_q$, $H_\delta$, $w_{\mathrm{e}}$, $T_N$, $a_N$, $E_N$, $H_{\mathrm{en},\delta}$, $H_{\mathrm{ex},\delta}$, $\tilde Y$, $\tilde v_{\mathrm{r}}$ & Reversed layer coordinate $x_1-x$, $\ImP Q(x_1-t_{\mathrm{s}})$, adverse-strip norm, stretched excess, $-h_{\mathrm{e}}'/h_{\mathrm{e}}$, cutoff $\lambda_{\mathrm{d}}-N$, normalized amplitude/exit excess, entrance/exit excesses, and comparison wave/potential & \cref{sec:signchange} & (\ref*{eq:finite_excl}), \hyperref[nt:signaux]{p.~\pageref*{nt:signaux}} \\[8pt]
+$T_\delta$ & Scaled layer length $w/\delta$ in current-crossing and coincident limits & \cref{sec:crossing} & Def., \hyperref[nt:Tdel]{p.~\pageref*{nt:Tdel}} \\[8pt]
+$u_{\mathrm{m}}$, $Z_{\mathrm{c}}$, $M_{\mathrm{c}}$, $M_{\mathrm{n}}$, $G_{\mathrm{cl}}$, $X_{\mathrm{m}},X_{\mathrm{n}}$ & Accumulated mass coordinate $\int_0^s y^2$, cubed wave $y^3$, optimal masses, clamped fourth-order Green kernel, and normalized mass shapes & \cref{sec:coinc} & (\ref*{eq:mass_red}), \hyperref[nt:uZ]{p.~\pageref*{nt:uZ}} \\[8pt]
+$z_{\mathrm{m}}$, $A_{\mathrm{p}},C_{\mathrm{p}}$, $B_R$, $E_-,E_+$, $U_{\mathrm{sl}}$ & Rational certificate variable $(1-t)^{1/8}$, degree-$88$ seed polynomials, Robin moment sum, exact rational energy bounds, and slope polynomial & \cref{sec:certs} & Def., \hyperref[nt:certpoly]{p.~\pageref*{nt:certpoly}} \\[8pt]
+$M_z$, $f_{220},\tau_{220}$, $f_{440},\tau_{440}$, $a_f$ & Detector-frame remnant mass, GW250114 ringdown frequencies and decay times, and remnant dimensionless spin & \cref{sec:gw250114} & Sec.~\ref*{sec:gw250114}, \hyperref[nt:GW25]{p.~\pageref*{nt:GW25}} \\[8pt]
+$d_b$ & Perturbation radius around an imposed Kerr nodal-turn exterior scattering ratio & \cref{sec:gw250114} & (\ref*{eq:res_sens}), \hyperref[eq:res_sens]{p.~\pageref*{eq:res_sens}} \\
+\end{longtable}}
+
+\end{document}
